@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicFix Project | Poorvi's Portfolio</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-bar" id="civic-progress"></div>
+  </div>
+
+  <header class="navbar">
+    <a href="../index.html" class="logo">P<span>.</span></a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="introduction.html">Introduction</a>
+      <a href="about.html">About Me</a>
+      <a href="learning.html">Learning</a>
+      <a href="assignments.html">Assignments</a>
+      <a href="project.html" class="active">Project</a>
+      <a href="api.html">API</a>
+      <a href="learnings.html">Learnings</a>
+    </nav>
+  </header>
+
+  <section class="page-banner">
+    <div class="hero-inner">
+      <span class="hero-label">05 / PROJECT DOCUMENTATION &middot; SYSTEM DESIGN</span>
+      <h1>CivicFix.</h1>
+      <p class="banner-subtitle">Public Issue Reporting and Resolution Tracking System</p>
+      <p>CivicFix is a web-based platform that helps citizens report public problems and allows authorities to manage those reports. It provides an organized way to record issues, monitor progress and communicate resolution updates.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">System Modelling</span>
+        <span class="hero-tag">UML Design</span>
+        <span class="hero-tag">Architecture</span>
+        <span class="hero-tag">Database Design</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="page-content">
+    <nav class="section-jump-nav" aria-label="Project documentation sections">
+      <a href="#overview">1.0 Overview</a>
+      <a href="#modelling">2.0 UML &amp; Modelling</a>
+      <a href="#architecture">3.0 Architecture</a>
+      <a href="#database">4.0 Database Design</a>
+      <a href="#conclusion">5.0 Conclusion</a>
+    </nav>
+
+    <!-- 1.0 PROJECT OVERVIEW -->
+    <div class="section-intro reveal" id="overview">
+      <span class="hero-label accent">SECTION 1.0</span>
+      <h2>Project <span>Overview.</span></h2>
+      <p>Introduction, problem statement, proposed solution, objectives, features, user roles, workflow, expected benefits, and scope for CivicFix.</p>
+    </div>
+
+    <section class="content-block reveal">
+      <h3>1.1 Introduction to CivicFix</h3>
+      <p class="lead">CivicFix is a web-based Public Issue Reporting and Resolution Tracking System. It provides a common platform where citizens can report problems in their local areas and authorities can review and manage those reports.</p>
+      <p>Public problems are often reported through phone calls, messages or direct visits to government offices. These methods can make it difficult to maintain records and check the progress of a complaint.</p>
+      <p>CivicFix addresses this problem by keeping issue details, location information and tracking references in one place. Authorities can review each report, record progress and update its current status. Citizens can use the tracking reference to follow their reports.</p>
+
+      <h3>1.2 Problem Statement</h3>
+      <p>Problems such as damaged roads, broken streetlights, overflowing garbage and water leakage can affect public safety and everyday life. However, traditional reporting methods do not always provide a clear record of what was reported or what action was taken.</p>
+      <p>CivicFix focuses on four common challenges:</p>
+      <div class="content-grid cols-4">
+        <div class="feature-card">
+          <span class="card-kicker">01</span>
+          <h4>Scattered Reporting</h4>
+          <p>Reports may be shared through different channels, making them difficult to organize and manage.</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-kicker">02</span>
+          <h4>Limited Tracking</h4>
+          <p>Citizens may not have an easy way to check the current progress of their complaints.</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-kicker">03</span>
+          <h4>Delayed Action</h4>
+          <p>Without organized records and clear assignments, some problems may take longer to address.</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-kicker">04</span>
+          <h4>Lack of Transparency</h4>
+          <p>Citizens may not know whether their report has been reviewed or what action has been taken.</p>
+        </div>
+      </div>
+
+      <h3>1.3 Proposed Solution</h3>
+      <p>CivicFix proposes a centralized web application for reporting and tracking public issues. It brings the reporting process and administrative management into one system.</p>
+      <ol>
+        <li>A citizen submits an issue with its description, category and location.</li>
+        <li>The application checks the submitted information.</li>
+        <li>The system stores the report and generates a unique tracking code.</li>
+        <li>An administrator reviews the submitted report.</li>
+        <li>The relevant department or assigned staff information is recorded.</li>
+        <li>The issue status is updated as work progresses.</li>
+        <li>The citizen can use the tracking code to check the report's progress.</li>
+      </ol>
+
+      <h3>1.4 Project Objectives</h3>
+      <ul>
+        <li>Make it easier for citizens to report public issues.</li>
+        <li>Store issue information in a centralized database.</li>
+        <li>Provide a tracking reference for each submitted report.</li>
+        <li>Help administrators review and manage reported problems.</li>
+        <li>Maintain a history of status changes and progress updates.</li>
+        <li>Improve communication and accountability in the reporting process.</li>
+      </ul>
+    </section>
+
+    <section class="content-block alt reveal">
+      <h3>1.5 Main Features</h3>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Issue Reporting</strong></td>
+              <td>Citizens can submit details about public problems.</td>
+            </tr>
+            <tr>
+              <td><strong>Tracking Code</strong></td>
+              <td>Each report can be identified using a unique tracking reference.</td>
+            </tr>
+            <tr>
+              <td><strong>Issue Management</strong></td>
+              <td>Administrators can review and manage submitted reports.</td>
+            </tr>
+            <tr>
+              <td><strong>Status Tracking</strong></td>
+              <td>The system records the current stage of an issue.</td>
+            </tr>
+            <tr>
+              <td><strong>Issue Updates</strong></td>
+              <td>Progress notes can be recorded as the issue moves forward.</td>
+            </tr>
+            <tr>
+              <td><strong>Department Information</strong></td>
+              <td>Relevant department details can be stored with an issue.</td>
+            </tr>
+            <tr>
+              <td><strong>Severity Classification</strong></td>
+              <td>Issues can be classified according to their urgency.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>1.6 Types of Issues</h3>
+      <p>CivicFix is designed to support different types of common public problems.</p>
+      <div class="content-grid cols-4">
+        <div class="feature-card">
+          <span class="card-kicker">Category 01</span>
+          <h4>Road Damage</h4>
+          <p>Potholes, broken roads and damaged public pathways.</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-kicker">Category 02</span>
+          <h4>Streetlight Problems</h4>
+          <p>Non-working streetlights and damaged lighting equipment.</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-kicker">Category 03</span>
+          <h4>Garbage Accumulation</h4>
+          <p>Uncollected waste and overflowing public dustbins.</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-kicker">Category 04</span>
+          <h4>Water Leakage</h4>
+          <p>Leaking public pipelines and water supply problems.</p>
+        </div>
+      </div>
+
+      <h3>1.7 Main Users</h3>
+      <div class="content-grid cols-3">
+        <div class="feature-card">
+          <span class="card-kicker">Role 01</span>
+          <h4>Citizen / Reporter</h4>
+          <p>Submits public issue reports, provides location details and checks report progress.</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-kicker">Role 02</span>
+          <h4>Administrator / Authority</h4>
+          <p>Reviews reports, manages issue information and updates the status of complaints.</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-kicker">Role 03</span>
+          <h4>Department / Assigned Team</h4>
+          <p>Represents the department or team responsible for handling a reported problem.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>Design note:</strong> Separate department or officer login accounts should only be included if they are part of the implemented system.
+      </div>
+
+      <h3>1.8 System Working Flow</h3>
+      <div class="diagram-box">
+        <div class="diagram-title">CivicFix reporting and resolution workflow</div>
+        <pre class="mermaid">
+flowchart TD
+ A([Citizen identifies a civic problem]) --> B[Submit issue details and location]
+ B --> C{Are the details valid?}
+ C -- No --> D[Display validation errors]
+ D --> B
+ C -- Yes --> E[Save issue and generate tracking code]
+ E --> F[Administrator reviews report]
+ F --> G[Record department or staff information]
+ G --> H[Update work progress]
+ H --> I{Issue resolved?}
+ I -- No --> H
+ I -- Yes --> J[Mark issue as resolved]
+ J --> K[Maintain issue history]
+        </pre>
+      </div>
+
+      <h3>1.9 Expected Benefits</h3>
+      <ul>
+        <li>More organized reporting of public problems.</li>
+        <li>Centralized storage of issue information.</li>
+        <li>Better visibility into the status of submitted reports.</li>
+        <li>A record of actions and progress updates.</li>
+        <li>Improved coordination between administrators and responsible teams.</li>
+        <li>Greater transparency in the reporting and resolution process.</li>
+      </ul>
+
+      <h3>1.10 Project Scope and Limitations</h3>
+      <p>The project focuses on reporting, storing, tracking and managing information about civic issues. It includes issue categories, location details, severity levels, status information, department assignment details and report history.</p>
+      <p>Features such as automated notifications, advanced identity verification, separate department accounts, citizen feedback and external map services depend on the actual implementation. They should not be considered completed features unless they have been developed and tested.</p>
+    </section>
+
+    <!-- 2.0 SYSTEM MODELLING AND UML DESIGN -->
+    <div class="section-intro reveal" id="modelling">
+      <span class="hero-label accent">SECTION 2.0</span>
+      <h2>System Modelling &amp; <span>UML Design.</span></h2>
+      <p>System modelling helps explain how CivicFix works before and during implementation. The following diagrams describe the users, system activities, interactions and relationships between important objects.</p>
+    </div>
+
+    <section class="content-block reveal">
+      <h3>2.1 Context Diagram</h3>
+      <p>The context diagram presents CivicFix as one complete system. It shows how external users and the database interact with the application.</p>
+      <div class="diagram-box">
+        <div class="diagram-title">CivicFix system context</div>
+        <pre class="mermaid">
+flowchart LR
+ C[Citizen] -->|Issue details and location| S((CivicFix))
+ S -->|Tracking code and report information| C
+ A[Administrator] -->|Review and status actions| S
+ S -->|Reports and progress information| A
+ S &lt;-->|Store and retrieve records| DB[(SQLite Database)]
+        </pre>
+      </div>
+      <div class="callout">
+        <strong>Explanation:</strong> Citizens and administrators interact with CivicFix from outside the system boundary. CivicFix processes their requests and communicates with the database to store or retrieve information.
+      </div>
+
+      <h3>2.2 Use Case Diagram</h3>
+      <p>A use case diagram shows the main functions available to each type of user. It describes what users can do with the system.</p>
+      <div class="diagram-box">
+        <div class="diagram-title">CivicFix use cases</div>
+        <pre class="mermaid">
+flowchart LR
+ Citizen[Citizen]
+ Admin[Administrator]
+ subgraph System[CivicFix System]
+  U1([Submit Issue])
+  U2([Provide Location])
+  U3([View Issues])
+  U4([Track Issue])
+  U5([View Updates])
+  U6([View Dashboard])
+  U7([Review Reports])
+  U8([Update Status])
+  U9([Assign Department])
+  U10([View Statistics])
+ end
+ Citizen --> U1
+ Citizen --> U2
+ Citizen --> U3
+ Citizen --> U4
+ Citizen --> U5
+ Admin --> U6
+ Admin --> U7
+ Admin --> U8
+ Admin --> U9
+ Admin --> U10
+        </pre>
+      </div>
+
+      <h3>2.3 Use Case Specifications</h3>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Use Case</th>
+              <th>Actor</th>
+              <th>Precondition</th>
+              <th>Expected Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Submit Issue</strong></td>
+              <td>Citizen</td>
+              <td>Reporting interface is available.</td>
+              <td>Issue is submitted and a tracking code is generated.</td>
+            </tr>
+            <tr>
+              <td><strong>Track Issue</strong></td>
+              <td>Citizen</td>
+              <td>Issue and tracking reference are available.</td>
+              <td>Current status and available updates are displayed.</td>
+            </tr>
+            <tr>
+              <td><strong>View Reports</strong></td>
+              <td>Administrator</td>
+              <td>Issue records are available.</td>
+              <td>Submitted report information is displayed.</td>
+            </tr>
+            <tr>
+              <td><strong>Update Status</strong></td>
+              <td>Administrator</td>
+              <td>Issue exists and the user is authorized.</td>
+              <td>Status and issue history are updated.</td>
+            </tr>
+            <tr>
+              <td><strong>Assign Department</strong></td>
+              <td>Administrator</td>
+              <td>Issue exists.</td>
+              <td>Department assignment information is saved.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="content-block alt reveal">
+      <h3>2.4 Activity Diagram &ndash; Issue Submission</h3>
+      <p>This activity diagram explains the steps followed when a citizen submits a new issue report.</p>
+      <div class="diagram-box">
+        <pre class="mermaid">
+flowchart TD
+ A([Start]) --> B[Open report form]
+ B --> C[Enter issue details]
+ C --> D[Provide location]
+ D --> E[Validate information]
+ E --> F{Valid details?}
+ F -- No --> G[Display error messages]
+ G --> C
+ F -- Yes --> H[Generate tracking code]
+ H --> I[Save issue]
+ I --> J[Display confirmation]
+ J --> K([End])
+        </pre>
+      </div>
+
+      <h3>2.5 Activity Diagram &ndash; Issue Resolution</h3>
+      <p>After a report is submitted, an administrator reviews it and manages the next steps. The status is updated as the issue progresses.</p>
+      <div class="diagram-box">
+        <pre class="mermaid">
+flowchart TD
+ A([Start]) --> B[Administrator reviews report]
+ B --> C[Check issue details]
+ C --> D[Classify and assign issue]
+ D --> E[Work begins]
+ E --> F[Record progress update]
+ F --> G{Resolved?}
+ G -- No --> E
+ G -- Yes --> H[Mark issue as resolved]
+ H --> I[Save final update]
+ I --> J([End])
+        </pre>
+      </div>
+
+      <h3>2.6 Sequence Diagram &ndash; Issue Submission</h3>
+      <p>The sequence diagram shows how the citizen interface, application logic and database communicate during issue submission.</p>
+      <div class="diagram-box">
+        <pre class="mermaid">
+sequenceDiagram
+ actor Citizen
+ participant UI as User Interface
+ participant App as CivicFix Application
+ participant DB as SQLite Database
+ Citizen->>UI: Enter issue details
+ Citizen->>UI: Submit report
+ UI->>App: Send report information
+ App->>App: Validate information
+ App->>App: Generate tracking code
+ App->>DB: Insert issue record
+ DB-->>App: Return saved issue ID
+ App-->>UI: Return confirmation
+ UI-->>Citizen: Display tracking code
+        </pre>
+      </div>
+
+      <h3>2.7 Class Diagram</h3>
+      <p>The class diagram represents the main data objects used to manage issues and their progress history.</p>
+      <div class="diagram-box">
+        <pre class="mermaid">
+classDiagram
+ class Issue {
+  +Integer id
+  +String trackingCode
+  +String category
+  +String title
+  +String description
+  +String severity
+  +String status
+  +String ward
+  +String address
+  +String reporterName
+  +String assignedDepartment
+  +String assignedTo
+ }
+ class IssueUpdate {
+  +Integer id
+  +Integer issueId
+  +String status
+  +String actorName
+  +String actorRole
+  +String note
+  +Date createdAt
+ }
+ Issue "1" --> "0..*" IssueUpdate : has updates
+        </pre>
+      </div>
+
+      <h3>2.8 Issue State Diagram</h3>
+      <p>An issue moves through different states as it is reviewed and handled. This diagram represents the planned status lifecycle.</p>
+      <div class="diagram-box">
+        <pre class="mermaid">
+stateDiagram-v2
+ [*] --> Reported
+ Reported --> Triaged
+ Triaged --> InProgress
+ InProgress --> Resolved
+ Reported --> Rejected
+ Triaged --> Rejected
+ Resolved --> [*]
+ Rejected --> [*]
+        </pre>
+      </div>
+      <div class="callout">
+        <strong>Status explanation:</strong> The documented statuses are <code>reported</code>, <code>triaged</code>, <code>in_progress</code>, <code>resolved</code> and <code>rejected</code>. The application should enforce valid status transitions and administrator permissions.
+      </div>
+    </section>
+
+    <!-- 3.0 ARCHITECTURAL DESIGN -->
+    <div class="section-intro reveal" id="architecture">
+      <span class="hero-label accent">SECTION 3.0</span>
+      <h2>Architectural <span>Design.</span></h2>
+      <p>Architectural design explains how the main parts of CivicFix are organized and how they work together. It provides a high-level view of the application, its processing logic and its database.</p>
+    </div>
+
+    <section class="content-block reveal">
+      <h3>3.1 Architecture Overview</h3>
+      <p>CivicFix follows a web application structure. Users interact with the application through a browser-based interface. The application processes requests, checks information and communicates with the database to store or retrieve issue records.</p>
+      <p>The documented design describes SQLite as the database and uses a Node.js database module for data operations. The exact implementation should be checked against the deployed source code.</p>
+
+      <h3>3.2 High-Level Architecture Diagram</h3>
+      <div class="diagram-box">
+        <pre class="mermaid">
+flowchart TD
+ U[Citizen / Administrator]
+ UI[Presentation Interface]
+ APP[Application Logic]
+ V[Validation and Workflow]
+ DAO[Database Operations]
+ DB[(SQLite Database)]
+ U --> UI
+ UI --> APP
+ APP --> V
+ V --> DAO
+ DAO &lt;-->|Read and write records| DB
+ DAO --> APP
+ APP --> UI
+ UI --> U
+        </pre>
+      </div>
+
+      <h3>3.3 Layered Architecture</h3>
+      <p>A layered architecture separates the application into logical sections. Each layer has a specific responsibility, which makes the application easier to understand and maintain.</p>
+      <div class="content-grid cols-4">
+        <div class="feature-card">
+          <span class="card-kicker">Layer 01</span>
+          <h4>Presentation Layer</h4>
+          <p>Displays pages, forms, dashboards and information to users.</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-kicker">Layer 02</span>
+          <h4>Application Layer</h4>
+          <p>Processes user requests and controls the issue reporting workflow.</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-kicker">Layer 03</span>
+          <h4>Data Access Layer</h4>
+          <p>Handles database queries and communication with stored records.</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-kicker">Layer 04</span>
+          <h4>Database Layer</h4>
+          <p>Stores issue details and their associated status updates.</p>
+        </div>
+      </div>
+
+      <h3>3.4 Component Architecture</h3>
+      <div class="diagram-box">
+        <pre class="mermaid">
+flowchart TD
+ Users[System Users]
+ Web[Web Interface]
+ IR[Issue Reporting]
+ TR[Issue Tracking]
+ AM[Admin Management]
+ Logic[Application Logic]
+ DBM[Database Module]
+ DB[(SQLite)]
+ Users --> Web
+ Web --> IR
+ Web --> TR
+ Web --> AM
+ IR --> Logic
+ TR --> Logic
+ AM --> Logic
+ Logic --> DBM
+ DBM --> DB
+        </pre>
+      </div>
+
+      <h3>3.5 Database Architecture</h3>
+      <p>The database organizes CivicFix data into six linked collections so user profiles, complaints, assignments, progress history, notifications and citizen feedback remain cleanly separated and easy to query.</p>
+      <div class="diagram-box">
+        <pre class="mermaid">
+flowchart TD
+ App[CivicFix Application]
+ Module[Database Module]
+ DB[(CivicFix Database)]
+ Users[User Collection]
+ Complaints[Complaint Collection]
+ Assignments[Assignment Collection]
+ History[Status History Collection]
+ Notifs[Notification Collection]
+ Feedback[Feedback Collection]
+ App &lt;-->|Database requests| Module
+ Module &lt;-->|Data operations| DB
+ DB --> Users
+ DB --> Complaints
+ DB --> Assignments
+ DB --> History
+ DB --> Notifs
+ DB --> Feedback
+ Users -->|submits 1:N| Complaints
+ Complaints -->|assigns 1:1| Assignments
+ Complaints -->|records 1:N| History
+ Complaints -->|generates 1:N| Notifs
+ Complaints -->|collects 1:1| Feedback
+        </pre>
+      </div>
+    </section>
+
+    <section class="content-block alt reveal">
+      <h3>3.6 Request and Response Flow</h3>
+      <ol>
+        <li>The user performs an action through the browser.</li>
+        <li>The browser sends a request to the application.</li>
+        <li>The application validates the submitted information.</li>
+        <li>The database layer runs the required query.</li>
+        <li>The database returns the requested result.</li>
+        <li>The application prepares a response.</li>
+        <li>The browser displays the result to the user.</li>
+      </ol>
+
+      <h3>3.7 Architecture Patterns</h3>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Pattern</th>
+              <th>Purpose</th>
+              <th>Application in CivicFix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>MVC</strong></td>
+              <td>Separates application data, interface and control logic.</td>
+              <td>Helps organize application responsibilities.</td>
+            </tr>
+            <tr>
+              <td><strong>Layered Architecture</strong></td>
+              <td>Separates the application into logical layers.</td>
+              <td>Separates presentation, processing and data access.</td>
+            </tr>
+            <tr>
+              <td><strong>Client&ndash;Server</strong></td>
+              <td>Allows clients to communicate with a central application.</td>
+              <td>Browsers send requests to the CivicFix application.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3.8 Quality Attributes</h3>
+      <div class="content-grid cols-3">
+        <div class="feature-card">
+          <span class="card-kicker">Attribute 01</span>
+          <h4>Performance</h4>
+          <p>Common operations should complete efficiently and display results clearly.</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-kicker">Attribute 02</span>
+          <h4>Security</h4>
+          <p>Administrative actions should be protected by suitable authentication and authorization.</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-kicker">Attribute 03</span>
+          <h4>Availability</h4>
+          <p>The application should be accessible when citizens need to report problems.</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-kicker">Attribute 04</span>
+          <h4>Maintainability</h4>
+          <p>Organized code and separate responsibilities make future changes easier.</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-kicker">Attribute 05</span>
+          <h4>Scalability</h4>
+          <p>The design should allow future improvements as usage increases.</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-kicker">Attribute 06</span>
+          <h4>Reliability</h4>
+          <p>Issue records and status updates should be stored consistently.</p>
+        </div>
+      </div>
+
+      <h3>3.9 Deployment Architecture</h3>
+      <p>The deployment diagram shows the main environment in which the application can operate. A browser connects to the hosted application, which communicates with persistent database storage.</p>
+      <div class="diagram-box">
+        <pre class="mermaid">
+flowchart TD
+ Browser[User Browser]
+ Network[Secure Network Connection]
+ Host[Application Hosting Environment]
+ App[CivicFix Application]
+ DB[(Persistent SQLite Storage)]
+ Backup[Database Backup]
+ Browser --> Network
+ Network --> Host
+ Host --> App
+ App &lt;-->|Read and write| DB
+ DB --> Backup
+        </pre>
+      </div>
+      <div class="callout">
+        This is a conceptual deployment model. Actual hosting, HTTPS configuration, database backup and storage settings must be verified in the deployed application.
+      </div>
+    </section>
+
+    <!-- 4.0 DATABASE AND DATA DESIGN -->
+    <div class="section-intro reveal" id="database">
+      <span class="hero-label accent">SECTION 4.0</span>
+      <h2>Database &amp; <span>Data Design.</span></h2>
+      <p>Database design explains how CivicFix stores issue information and maintains a history of progress updates. A structured database helps keep records organized and makes it easier to retrieve them.</p>
+    </div>
+
+    <section class="content-block reveal">
+      <h3>4.1 Database Overview</h3>
+      <p>The CivicFix database is modeled using <strong>six data collections</strong>: <strong>User</strong>, <strong>Complaint</strong>, <strong>Assignment</strong>, <strong>Status History</strong>, <strong>Notification</strong> and <strong>Feedback</strong>. Separating these collections keeps core complaint records clean while preserving assignment details, status logs, user alerts and post-resolution ratings.</p>
+
+      <h3>4.2 Entity Relationship Diagram (ERD)</h3>
+      <p>Entity&ndash;relationship model of the six data collections and the relationships between them in the CivicFix database.</p>
+      <div class="diagram-box">
+        <div class="diagram-title">CivicFix Entity Relationship Diagram (6 Data Collections)</div>
+        <div class="er-svg-wrap">
+          <svg class="er-svg" viewBox="0 0 1040 708" role="img" aria-label="CivicFix Entity Relationship Diagram with six collections: User, Complaint, Assignment, Status History, Notification, and Feedback">
+            <!-- Connectors (drawn behind entity boxes and pills) -->
+            <!-- User -> Complaint (submits 1:N) -->
+            <line x1="239" y1="204" x2="380" y2="204" stroke="#746184" stroke-width="2.2" />
+            <circle cx="245" cy="204" r="3.5" fill="#746184" />
+            <path d="M370,196 L380,204 L370,212" fill="none" stroke="#746184" stroke-width="2" />
+
+            <!-- User -> Notification (receives 1:N) -->
+            <polyline points="131,333 131,512 380,512" fill="none" stroke="#746184" stroke-width="2.2" />
+            <circle cx="131" cy="339" r="3.5" fill="#746184" />
+            <path d="M370,504 L380,512 L370,520" fill="none" stroke="#746184" stroke-width="2" />
+
+            <!-- Complaint -> Assignment (assigns 1:1) -->
+            <line x1="630" y1="118" x2="771" y2="118" stroke="#746184" stroke-width="2.2" />
+            <circle cx="636" cy="118" r="3.5" fill="#746184" />
+            <line x1="762" y1="110" x2="762" y2="126" stroke="#746184" stroke-width="2" />
+
+            <!-- Complaint -> Status History (records 1:N) -->
+            <polyline points="630,240 688,240 688,335 771,335" fill="none" stroke="#746184" stroke-width="2.2" />
+            <circle cx="636" cy="240" r="3.5" fill="#746184" />
+            <path d="M761,327 L771,335 L761,343" fill="none" stroke="#746184" stroke-width="2" />
+
+            <!-- Complaint -> Feedback (collects 1:1) -->
+            <polyline points="630,290 660,290 660,552 771,552" fill="none" stroke="#746184" stroke-width="2.2" />
+            <circle cx="636" cy="290" r="3.5" fill="#746184" />
+            <line x1="762" y1="544" x2="762" y2="560" stroke="#746184" stroke-width="2" />
+
+            <!-- Complaint -> Notification (generates 1:N) -->
+            <line x1="505" y1="338" x2="505" y2="418" stroke="#746184" stroke-width="2.2" />
+            <circle cx="505" cy="344" r="3.5" fill="#746184" />
+            <path d="M497,408 L505,418 L513,408" fill="none" stroke="#746184" stroke-width="2" />
+
+            <!-- User -> Feedback (provides 1:N via userId FK) -->
+            <polyline points="82,333 82,676 894,676 894,646" fill="none" stroke="#8296AD" stroke-width="1.9" stroke-dasharray="6,4" />
+            <circle cx="82" cy="339" r="3.5" fill="#8296AD" />
+            <path d="M886,656 L894,646 L902,656" fill="none" stroke="#8296AD" stroke-width="1.9" />
+
+            <!-- Entity: User -->
+            <g transform="translate(24,145)">
+              <rect width="215" height="188" rx="10" fill="#FAF8FC" stroke="#8296AD" stroke-width="2" />
+              <path d="M0,10 Q0,0 10,0 L205,0 Q215,0 215,10 L215,40 L0,40 Z" fill="#38263F" />
+              <text x="107.5" y="25" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="700">User</text>
+              <text x="16" y="66" fill="#38263F" font-size="12.5" font-weight="700">_id <tspan fill="#C16E91">(PK)</tspan></text>
+              <text x="16" y="92" fill="#514B56" font-size="12.5">name</text>
+              <text x="16" y="118" fill="#514B56" font-size="12.5">email</text>
+              <text x="16" y="144" fill="#514B56" font-size="12.5">password (hash)</text>
+              <text x="16" y="170" fill="#514B56" font-size="12.5">role</text>
+            </g>
+
+            <!-- Entity: Complaint -->
+            <g transform="translate(380,70)">
+              <rect width="250" height="268" rx="10" fill="#FAF8FC" stroke="#8296AD" stroke-width="2" />
+              <path d="M0,10 Q0,0 10,0 L240,0 Q250,0 250,10 L250,40 L0,40 Z" fill="#38263F" />
+              <text x="125" y="25" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="700">Complaint</text>
+              <text x="16" y="66" fill="#38263F" font-size="12.5" font-weight="700">_id <tspan fill="#C16E91">(PK)</tspan></text>
+              <text x="16" y="92" fill="#514B56" font-size="12.5">title</text>
+              <text x="16" y="118" fill="#514B56" font-size="12.5">description</text>
+              <text x="16" y="144" fill="#514B56" font-size="12.5">category</text>
+              <text x="16" y="170" fill="#514B56" font-size="12.5">image</text>
+              <text x="16" y="196" fill="#514B56" font-size="12.5">location</text>
+              <text x="16" y="222" fill="#514B56" font-size="12.5">status</text>
+              <text x="16" y="248" fill="#394C69" font-size="12.5" font-weight="700">userId <tspan fill="#8296AD">(FK)</tspan></text>
+            </g>
+
+            <!-- Entity: Notification -->
+            <g transform="translate(380,418)">
+              <rect width="250" height="188" rx="10" fill="#FAF8FC" stroke="#8296AD" stroke-width="2" />
+              <path d="M0,10 Q0,0 10,0 L240,0 Q250,0 250,10 L250,40 L0,40 Z" fill="#38263F" />
+              <text x="125" y="25" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="700">Notification</text>
+              <text x="16" y="66" fill="#38263F" font-size="12.5" font-weight="700">_id <tspan fill="#C16E91">(PK)</tspan></text>
+              <text x="16" y="92" fill="#394C69" font-size="12.5" font-weight="700">userId <tspan fill="#8296AD">(FK)</tspan></text>
+              <text x="16" y="118" fill="#394C69" font-size="12.5" font-weight="700">complaintId <tspan fill="#8296AD">(FK)</tspan></text>
+              <text x="16" y="144" fill="#514B56" font-size="12.5">message</text>
+              <text x="16" y="170" fill="#514B56" font-size="12.5">read</text>
+            </g>
+
+            <!-- Entity: Assignment -->
+            <g transform="translate(771,24)">
+              <rect width="245" height="188" rx="10" fill="#FAF8FC" stroke="#8296AD" stroke-width="2" />
+              <path d="M0,10 Q0,0 10,0 L235,0 Q245,0 245,10 L245,40 L0,40 Z" fill="#38263F" />
+              <text x="122.5" y="25" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="700">Assignment</text>
+              <text x="16" y="66" fill="#38263F" font-size="12.5" font-weight="700">_id <tspan fill="#C16E91">(PK)</tspan></text>
+              <text x="16" y="92" fill="#394C69" font-size="12.5" font-weight="700">complaintId <tspan fill="#8296AD">(FK)</tspan></text>
+              <text x="16" y="118" fill="#514B56" font-size="12.5">department</text>
+              <text x="16" y="144" fill="#514B56" font-size="12.5">assignedTo</text>
+              <text x="16" y="170" fill="#514B56" font-size="12.5">date</text>
+            </g>
+
+            <!-- Entity: Status History -->
+            <g transform="translate(771,228)">
+              <rect width="245" height="214" rx="10" fill="#FAF8FC" stroke="#8296AD" stroke-width="2" />
+              <path d="M0,10 Q0,0 10,0 L235,0 Q245,0 245,10 L245,40 L0,40 Z" fill="#38263F" />
+              <text x="122.5" y="25" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="700">Status History</text>
+              <text x="16" y="66" fill="#38263F" font-size="12.5" font-weight="700">_id <tspan fill="#C16E91">(PK)</tspan></text>
+              <text x="16" y="92" fill="#394C69" font-size="12.5" font-weight="700">complaintId <tspan fill="#8296AD">(FK)</tspan></text>
+              <text x="16" y="118" fill="#514B56" font-size="12.5">status</text>
+              <text x="16" y="144" fill="#514B56" font-size="12.5">note</text>
+              <text x="16" y="170" fill="#514B56" font-size="12.5">updatedBy</text>
+              <text x="16" y="196" fill="#514B56" font-size="12.5">timestamp</text>
+            </g>
+
+            <!-- Entity: Feedback -->
+            <g transform="translate(771,458)">
+              <rect width="245" height="188" rx="10" fill="#FAF8FC" stroke="#8296AD" stroke-width="2" />
+              <path d="M0,10 Q0,0 10,0 L235,0 Q245,0 245,10 L245,40 L0,40 Z" fill="#38263F" />
+              <text x="122.5" y="25" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="700">Feedback</text>
+              <text x="16" y="66" fill="#38263F" font-size="12.5" font-weight="700">_id <tspan fill="#C16E91">(PK)</tspan></text>
+              <text x="16" y="92" fill="#394C69" font-size="12.5" font-weight="700">complaintId <tspan fill="#8296AD">(FK)</tspan></text>
+              <text x="16" y="118" fill="#394C69" font-size="12.5" font-weight="700">userId <tspan fill="#8296AD">(FK)</tspan></text>
+              <text x="16" y="144" fill="#514B56" font-size="12.5">rating</text>
+              <text x="16" y="170" fill="#514B56" font-size="12.5">comment</text>
+            </g>
+
+            <!-- Relationship Pill Labels (drawn last so always crisp & readable) -->
+            <g transform="translate(309,204)">
+              <rect x="-46" y="-12" width="92" height="24" rx="12" fill="#FFFFFF" stroke="#D99CB4" stroke-width="1.5" />
+              <text x="0" y="4" text-anchor="middle" fill="#C16E91" font-size="11.5" font-weight="700">submits 1:N</text>
+            </g>
+            <g transform="translate(256,512)">
+              <rect x="-48" y="-12" width="96" height="24" rx="12" fill="#FFFFFF" stroke="#D99CB4" stroke-width="1.5" />
+              <text x="0" y="4" text-anchor="middle" fill="#C16E91" font-size="11.5" font-weight="700">receives 1:N</text>
+            </g>
+            <g transform="translate(700,118)">
+              <rect x="-44" y="-12" width="88" height="24" rx="12" fill="#FFFFFF" stroke="#D99CB4" stroke-width="1.5" />
+              <text x="0" y="4" text-anchor="middle" fill="#C16E91" font-size="11.5" font-weight="700">assigns 1:1</text>
+            </g>
+            <g transform="translate(722,335)">
+              <rect x="-46" y="-12" width="92" height="24" rx="12" fill="#FFFFFF" stroke="#D99CB4" stroke-width="1.5" />
+              <text x="0" y="4" text-anchor="middle" fill="#C16E91" font-size="11.5" font-weight="700">records 1:N</text>
+            </g>
+            <g transform="translate(715,552)">
+              <rect x="-44" y="-12" width="88" height="24" rx="12" fill="#FFFFFF" stroke="#D99CB4" stroke-width="1.5" />
+              <text x="0" y="4" text-anchor="middle" fill="#C16E91" font-size="11.5" font-weight="700">collects 1:1</text>
+            </g>
+            <g transform="translate(505,378)">
+              <rect x="-50" y="-12" width="100" height="24" rx="12" fill="#FFFFFF" stroke="#D99CB4" stroke-width="1.5" />
+              <text x="0" y="4" text-anchor="middle" fill="#C16E91" font-size="11.5" font-weight="700">generates 1:N</text>
+            </g>
+            <g transform="translate(505,676)">
+              <rect x="-82" y="-12" width="164" height="24" rx="12" fill="#FFFFFF" stroke="#8296AD" stroke-width="1.5" />
+              <text x="0" y="4" text-anchor="middle" fill="#394C69" font-size="11" font-weight="700">provides 1:N (userId FK)</text>
+            </g>
+          </svg>
+        </div>
+        <div class="er-legend">
+          <strong>1:N</strong> = one-to-many &nbsp;&bull;&nbsp;
+          <strong>1:1</strong> = one-to-one &nbsp;&bull;&nbsp;
+          <strong>(PK)</strong> = primary key &nbsp;&bull;&nbsp;
+          <strong>(FK)</strong> = foreign key referencing the related collection
+        </div>
+      </div>
+
+      <h3>4.3 Data Collections &ndash; Attributes</h3>
+      <p>Summary of fields, keys and purposes across all six CivicFix collections.</p>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Collection</th>
+              <th>Attributes &amp; Keys</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>User</strong></td>
+              <td class="mono-cell">_id (PK), name, email, password (hash), role</td>
+              <td>Stores account credentials (hashed password) and role details for citizens and administrators.</td>
+            </tr>
+            <tr>
+              <td><strong>Complaint</strong></td>
+              <td class="mono-cell">_id (PK), title, description, category, image, location, status, userId (FK)</td>
+              <td>Stores each reported public issue, including uploaded image reference, location and current status.</td>
+            </tr>
+            <tr>
+              <td><strong>Assignment</strong></td>
+              <td class="mono-cell">_id (PK), complaintId (FK), department, assignedTo, date</td>
+              <td>Tracks which department and staff member are assigned to resolve a specific complaint.</td>
+            </tr>
+            <tr>
+              <td><strong>Status History</strong></td>
+              <td class="mono-cell">_id (PK), complaintId (FK), status, note, updatedBy, timestamp</td>
+              <td>Maintains a chronological audit trail of status transitions, notes and who made each update.</td>
+            </tr>
+            <tr>
+              <td><strong>Notification</strong></td>
+              <td class="mono-cell">_id (PK), userId (FK), complaintId (FK), message, read</td>
+              <td>Stores alert messages delivered to users for complaint updates, with read/unread tracking.</td>
+            </tr>
+            <tr>
+              <td><strong>Feedback</strong></td>
+              <td class="mono-cell">_id (PK), complaintId (FK), userId (FK), rating, comment</td>
+              <td>Collects citizen satisfaction rating and comments linked to a resolved complaint and user.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="content-block alt reveal">
+      <h3>4.4 Collection Relationships</h3>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Relationship</th>
+              <th>Cardinality</th>
+              <th>Key Reference</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>User &rarr; Complaint</strong> (submits)</td>
+              <td class="mono-cell">1:N</td>
+              <td class="mono-cell">Complaint.userId &rarr; User._id</td>
+            </tr>
+            <tr>
+              <td><strong>User &rarr; Notification</strong> (receives)</td>
+              <td class="mono-cell">1:N</td>
+              <td class="mono-cell">Notification.userId &rarr; User._id</td>
+            </tr>
+            <tr>
+              <td><strong>Complaint &rarr; Assignment</strong> (assigns)</td>
+              <td class="mono-cell">1:1</td>
+              <td class="mono-cell">Assignment.complaintId &rarr; Complaint._id</td>
+            </tr>
+            <tr>
+              <td><strong>Complaint &rarr; Status History</strong> (records)</td>
+              <td class="mono-cell">1:N</td>
+              <td class="mono-cell">StatusHistory.complaintId &rarr; Complaint._id</td>
+            </tr>
+            <tr>
+              <td><strong>Complaint &rarr; Notification</strong> (generates)</td>
+              <td class="mono-cell">1:N</td>
+              <td class="mono-cell">Notification.complaintId &rarr; Complaint._id</td>
+            </tr>
+            <tr>
+              <td><strong>Complaint &rarr; Feedback</strong> (collects)</td>
+              <td class="mono-cell">1:1</td>
+              <td class="mono-cell">Feedback.complaintId &rarr; Complaint._id</td>
+            </tr>
+            <tr>
+              <td><strong>User &rarr; Feedback</strong> (provides)</td>
+              <td class="mono-cell">1:N</td>
+              <td class="mono-cell">Feedback.userId &rarr; User._id</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4.5 Relationship Highlights</h3>
+      <div class="callout">
+        <strong>Core Links Corrected &amp; Verified:</strong> Every foreign key reference across the six collections is mapped cleanly in the ER diagram &mdash; including the dashed <code>User &rarr; Feedback</code> (1:N) link corresponding to <code>Feedback.userId (FK)</code>, and non-overlapping connector routing around <code>Status History</code> and <code>Notification</code>.
+      </div>
+      <ul>
+        <li>Each collection uses <code>_id</code> as its primary key (<code>PK</code>).</li>
+        <li><code>Complaint</code> connects outward to <code>Assignment</code> (1:1), <code>Status History</code> (1:N), <code>Notification</code> (1:N) and <code>Feedback</code> (1:1).</li>
+        <li><code>User</code> links to submitted complaints (1:N), received notifications (1:N) and submitted feedback (1:N).</li>
+      </ul>
+
+      <h3>4.6 Data Integrity and Constraints</h3>
+      <p>Data integrity rules help prevent invalid or inconsistent records. The following constraints describe the intended database design.</p>
+      <ul>
+        <li><strong>Primary Keys:</strong> Each collection has a unique <code>_id</code> identifier for its documents.</li>
+        <li><strong>Password Hashing:</strong> <code>User.password</code> stores only a salted cryptographic hash, never plain text.</li>
+        <li><strong>Required Fields:</strong> Important complaint fields such as title, description, category and location should not be left empty.</li>
+        <li><strong>Category &amp; Status Validation:</strong> Values should be restricted to supported issue types and the defined complaint lifecycle.</li>
+        <li><strong>Foreign Key Consistency:</strong> Every <code>userId</code> and <code>complaintId</code> must reference an existing <code>User</code> or <code>Complaint</code> record.</li>
+        <li><strong>One-to-One Enforcement:</strong> Unique constraints on <code>Assignment.complaintId</code> and <code>Feedback.complaintId</code> preserve the 1:1 relationships.</li>
+        <li><strong>Rating Validation:</strong> <code>Feedback.rating</code> should fall within a defined numeric scale (for example, 1&ndash;5).</li>
+        <li><strong>Indexes:</strong> Indexes on <code>status</code>, <code>category</code>, <code>userId</code> and <code>complaintId</code> improve common lookups.</li>
+      </ul>
+
+      <h3>4.7 Database Summary</h3>
+      <div class="content-grid cols-4">
+        <div class="feature-card">
+          <span class="card-kicker">Model</span>
+          <h4>6 Collections</h4>
+          <p>User, Complaint, Assignment, Status History, Notification and Feedback.</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-kicker">Core Entity</span>
+          <h4>Complaint</h4>
+          <p>Central collection linked to users, assignments, history, alerts and feedback.</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-kicker">Relationships</span>
+          <h4>1:N &amp; 1:1</h4>
+          <p>Combines one-to-many logs/alerts with one-to-one assignment and feedback.</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-kicker">Keys</span>
+          <h4>PK &amp; FK</h4>
+          <p><code>_id</code> primary keys with <code>userId</code> and <code>complaintId</code> foreign keys.</p>
+        </div>
+      </div>
+      <div class="callout success">
+        <strong>Database design takeaway:</strong> Separating complaints from user accounts, assignments, status history, notifications and feedback keeps the data organized and provides a scalable foundation for end-to-end issue resolution tracking.
+      </div>
+    </section>
+
+    <!-- 5.0 CONCLUSION -->
+    <div class="section-intro reveal" id="conclusion">
+      <span class="hero-label accent">SECTION 5.0</span>
+      <h2>Conclusion<span>.</span></h2>
+    </div>
+
+    <section class="content-block reveal">
+      <p class="lead">CivicFix proposes a structured and technology-driven approach to public issue reporting and resolution tracking.</p>
+      <p>The platform brings citizens and authorities together through a centralized reporting process. Citizens can submit information about public problems, while administrators can review reports, manage their progress and record important updates.</p>
+      <p>The system models explain how users interact with the application, how reports move through the workflow and how the main components communicate. The architectural design provides an organized view of the application, while the ER diagram explains how issue information and progress history are connected.</p>
+      <p>By combining web technologies with structured data management, CivicFix provides a foundation for a more organized, transparent and responsive civic reporting process.</p>
+    </section>
+
+    <section class="closing-banner reveal">
+      <h2>CivicFix</h2>
+      <p>Building a more connected and responsive civic community.</p>
+      <span class="closing-meta">End of Project Design Documentation</span>
+    </section>
+  </main>
+
+  <footer>
+    <span>POORVI &mdash; MY PORTFOLIO</span>
+    <span>05 / 07</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Scroll progress bar
+      const progressBar = document.getElementById('civic-progress');
+      const updateProgress = () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        if (progressBar) progressBar.style.width = percent + '%';
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      // Progressive reveal animation
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        document.body.classList.add('js-ready');
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.04, rootMargin: '0px 0px -20px 0px' });
+        reveals.forEach((el) => observer.observe(el));
+        // Safety fallback so nothing stays hidden
+        setTimeout(() => reveals.forEach((el) => el.classList.add('visible')), 1200);
+      }
+
+      // Active jump-nav highlight on scroll
+      const navLinks = Array.from(document.querySelectorAll('.section-jump-nav a'));
+      const sectionAnchors = navLinks
+        .map((a) => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+      const highlightNav = () => {
+        const y = window.scrollY + 140;
+        let current = sectionAnchors[0];
+        for (const sec of sectionAnchors) {
+          if (sec.offsetTop <= y) current = sec;
+        }
+        navLinks.forEach((a) => {
+          a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id);
+        });
+      };
+      window.addEventListener('scroll', highlightNav, { passive: true });
+      highlightNav();
+
+      // Mermaid initialization matching the portfolio palette
+      if (window.mermaid) {
+        mermaid.initialize({
+          startOnLoad: true,
+          theme: 'base',
+          securityLevel: 'loose',
+          themeVariables: {
+            background: '#FFFFFF',
+            primaryColor: '#EFEAF5',
+            primaryTextColor: '#38263F',
+            primaryBorderColor: '#8296AD',
+            secondaryColor: '#F3D4DF',
+            secondaryTextColor: '#38263F',
+            secondaryBorderColor: '#C16E91',
+            tertiaryColor: '#F3D9C3',
+            tertiaryTextColor: '#38263F',
+            tertiaryBorderColor: '#D9A782',
+            lineColor: '#746184',
+            textColor: '#38263F',
+            noteBkgColor: '#F1D88B',
+            noteTextColor: '#38263F',
+            noteBorderColor: '#C9B266',
+            actorBkg: '#EFEAF5',
+            actorBorder: '#8296AD',
+            actorTextColor: '#38263F',
+            signalColor: '#746184',
+            signalTextColor: '#38263F',
+            attributeBackgroundColorOdd: '#FAF8FB',
+            attributeBackgroundColorEven: '#F4EFF7',
+            fontFamily: 'DM Sans, sans-serif'
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

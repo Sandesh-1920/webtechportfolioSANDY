@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning — Sandesh Portfolio</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #edf2f8;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #26354a;
+      line-height: 1.8;
+    }
+    .gs-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      background: #ffffff;
+      border-bottom: 1px solid #e0e6ef;
+      padding: 0 28px;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .gs-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .gs-nav a {
+      text-decoration: none;
+      font-size: 14px;
+      color: #5f6b7a;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .gs-nav a:hover { color: #142b55; }
+    .gs-nav a.active {
+      color: #1f2937;
+      font-weight: 700;
+      border-bottom-color: #2563eb;
+    }
+    .progress-track {
+      position: sticky;
+      top: 58px;
+      z-index: 200;
+      width: 100%;
+      height: 5px;
+      background: #dbe5f3;
+    }
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      background: #2563eb;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(16, 38, 77, 0.92), rgba(37, 99, 235, 0.86)),
+                  url("https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=2000&q=85") center/cover;
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 68px 45px;
+      box-shadow: 0 12px 30px rgba(16, 38, 77, 0.18);
+    }
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #bfd7ff;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(36px, 5vw, 54px);
+      line-height: 1.08;
+    }
+    .hero p {
+      margin: 0 0 22px;
+      max-width: 760px;
+      font-size: 17.5px;
+      color: #e8f1ff;
+    }
+    .hero-btn {
+      display: inline-block;
+      background: #ffffff;
+      color: #142b55;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 22px;
+      border-radius: 999px;
+    }
+    .section {
+      background: #ffffff;
+      border: 1px solid #dce5f0;
+      border-radius: 18px;
+      padding: 34px;
+      margin: 24px 0;
+      box-shadow: 0 5px 18px #1e375e0d;
+    }
+    .section-num {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #2563eb;
+      margin-bottom: 6px;
+    }
+    .section h2 {
+      margin: 0 0 14px;
+      font-size: clamp(24px, 3vw, 30px);
+      color: #142b55;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 17px;
+      margin-top: 16px;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .card {
+      background: #f8faff;
+      border: 1px solid #dce7f5;
+      border-radius: 14px;
+      padding: 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(20, 43, 85, 0.08);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: #142b55;
+    }
+    .card p {
+      margin: 0;
+      font-size: 15px;
+      color: #465870;
+    }
+    .card-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: #2563eb;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .step-num {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #2563eb;
+      background: #e8f0ff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    ul.checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px 24px;
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+    }
+    ul.checklist li {
+      position: relative;
+      padding-left: 26px;
+      font-size: 15.5px;
+    }
+    ul.checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #16a36a;
+      font-weight: 700;
+    }
+    .highlight {
+      background: #f0f6ff;
+      border-left: 5px solid #2563eb;
+      padding: 20px 24px;
+      border-radius: 12px;
+      margin-top: 12px;
+    }
+    .quote {
+      margin-top: 20px;
+      padding: 20px 24px;
+      text-align: center;
+      font-size: 19px;
+      font-style: italic;
+      color: #142b55;
+      background: #f8faff;
+      border: 1px solid #dce7f5;
+      border-radius: 12px;
+    }
+    .footer {
+      background: #142b55;
+      color: #ffffff;
+      padding: 34px;
+      text-align: center;
+      border-radius: 18px;
+      margin-top: 28px;
+    }
+    .footer p { margin: 6px 0 0; color: #dce7fa; font-size: 14px; }
+    @media (max-width: 720px) {
+      .gs-topbar { padding: 10px 16px; justify-content: center; }
+      .gs-nav { gap: 12px; justify-content: center; }
+      .progress-track { top: 0; }
+      .wrap { padding: 14px; }
+      .hero { padding: 40px 24px; }
+      .section { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="gs-topbar" aria-label="Site navigation">
+    <nav class="gs-nav">
+      <a href="index.html">About Me</a>
+      <a href="web-technology.html">Web Technology</a>
+      <a href="software-engineering.html">Software Engineering</a>
+      <a href="learning.html" class="active">Learning</a>
+      <a href="assignments.html">Assignments</a>
+      <a href="skills.html">Skills</a>
+      <a href="civicfix-lookalike.html">Project</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-bar" id="page-progress"></div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Knowledge &bull; Skills &bull; Growth</div>
+      <h1>MY LEARNING<br />JOURNEY</h1>
+      <p>Learning is a continuous process of exploring new ideas, developing technical abilities, solving problems, and improving myself. As a Computer Science Engineering student, I believe that every new concept I understand brings me one step closer to becoming a skilled and confident technology professional.</p>
+      <a class="hero-btn" href="#learning-content">Explore My Learning &darr;</a>
+    </header>
+
+    <section class="section" id="learning-content">
+      <span class="section-num">01.0 &mdash; My Learning Journey</span>
+      <h2>Learning Beyond the Classroom</h2>
+      <p>My learning journey combines academic education with independent practice and practical project development. Studying Computer Science Engineering gives me the opportunity to understand how technology works, how software is developed, and how programming can solve real-world problems. I try to connect theoretical concepts with practical applications so that my knowledge becomes useful beyond examinations and textbooks.</p>
+      <p>I believe that learning does not happen in a single day. It requires curiosity, consistency, experimentation, and patience. Whenever I encounter a new topic, I try to understand its fundamentals first, practice it with examples, and gradually apply it to meaningful tasks.</p>
+    </section>
+
+    <section class="section">
+      <span class="section-num">02.0 &mdash; Technical Learning</span>
+      <h2>Subjects and Technologies I Explore</h2>
+      <p>My technical learning focuses on building a strong foundation in computer science while exploring modern tools and technologies used in software development.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>&#127760; Web Technology</h3>
+          <p>I explore how websites are structured, designed, and developed. My learning includes HTML, CSS, JavaScript, and modern frameworks for building responsive user interfaces.</p>
+          <a class="card-link" href="web-technology.html">Open Web Technology &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>&#128187; Programming Fundamentals</h3>
+          <p>I work on understanding programming logic, variables, conditions, loops, functions, arrays, and problem-solving techniques. These concepts help me break complex problems into smaller steps.</p>
+          <a class="card-link" href="assignments.html">View Coding Assignments &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>&#128452;&#65039; Database Management</h3>
+          <p>I study how information is stored, organized, retrieved, and managed. SQL, database design, keys, relationships, and normalization help me understand application data.</p>
+        </div>
+        <div class="card">
+          <h3>&#9881;&#65039; Software Engineering</h3>
+          <p>I learn about requirement analysis, planning, system design, implementation, testing, documentation, and maintenance throughout the software development process.</p>
+        </div>
+        <div class="card">
+          <h3>&#129504; Problem Solving</h3>
+          <p>I practice analyzing problems, identifying patterns, designing logical solutions, and improving my approach to programming challenges and technical assignments.</p>
+        </div>
+        <div class="card">
+          <h3>&#129302; Emerging Technologies</h3>
+          <p>I am interested in exploring artificial intelligence, automation, 3D technologies, and modern software tools to discover new possibilities for future projects.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <span class="section-num">03.0 &mdash; How I Learn</span>
+      <h2>My Approach to Learning</h2>
+      <p>I follow a practical learning approach in which understanding, practice, experimentation, and revision work together. Instead of simply memorizing information, I try to understand why a concept works and where it can be used.</p>
+      <div class="steps">
+        <div class="card">
+          <span class="step-num">01</span>
+          <h3>Understand</h3>
+          <p>Learn the basic concepts, definitions, and purpose of a topic.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">02</span>
+          <h3>Practice</h3>
+          <p>Work through examples, exercises, and small coding tasks.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">03</span>
+          <h3>Apply</h3>
+          <p>Use the knowledge to create projects and solve practical problems.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">04</span>
+          <h3>Improve</h3>
+          <p>Review mistakes, revise concepts, and explore better solutions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <span class="section-num">04.0 &mdash; Practical Learning</span>
+      <h2>Learning Through Projects</h2>
+      <p>Projects are an important part of my learning experience because they allow me to apply classroom knowledge to real situations. While working on projects, I get opportunities to plan solutions, design interfaces, understand requirements, experiment with tools, and improve my technical and communication skills.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>&#127961;&#65039; CivicFix</h3>
+          <p>Through CivicFix, I explore how web technologies can help citizens report public issues such as potholes, damaged streetlights, garbage accumulation, and water leakage. The project helps me understand user requirements, application workflows, data management, and complaint tracking.</p>
+          <a class="card-link" href="civicfix-lookalike.html">View CivicFix Documentation &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>&#127822; Smart Fruit Peeling Machine</h3>
+          <p>This engineering project introduces me to practical problem solving, mechanical design, automation concepts, sensors, motors, and microcontroller-based systems. It helps me connect software and hardware ideas.</p>
+        </div>
+        <div class="card">
+          <h3>&#128208; Onshape 3D Design</h3>
+          <p>Exploring Onshape helps me understand 3D modeling, dimensions, mechanical components, and design principles. It encourages creativity and improves my ability to convert ideas into digital models.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <span class="section-num">05.0 &mdash; Learning Skills</span>
+      <h2>Skills I Aim to Develop</h2>
+      <p>Along with technical knowledge, I believe that communication, teamwork, creativity, and time management are essential for personal and professional development.</p>
+      <ul class="checklist">
+        <li>Programming logic and computational thinking</li>
+        <li>Frontend and backend web development</li>
+        <li>Database design and management</li>
+        <li>Software planning and system design</li>
+        <li>Debugging and technical problem solving</li>
+        <li>Creative thinking and innovation</li>
+        <li>Teamwork and collaboration</li>
+        <li>Communication and presentation skills</li>
+        <li>Independent research and self-learning</li>
+        <li>Project documentation and time management</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <span class="section-num">06.0 &mdash; Learning Resources</span>
+      <h2>Tools and Resources I Use</h2>
+      <p>Digital learning resources make it easier to explore new subjects, practice skills, and understand technical concepts. I use learning platforms, documentation, coding environments, and project tools to support my academic and practical development.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>&#128218; Online Learning</h3>
+          <p>Tutorials, educational websites, online courses, and technical documentation help me explore topics at my own pace and revisit concepts whenever necessary.</p>
+        </div>
+        <div class="card">
+          <h3>&#128736;&#65039; Development Tools</h3>
+          <p>I explore code editors, browsers, development environments, version control, and design tools to understand how real software development workflows operate.</p>
+        </div>
+        <div class="card">
+          <h3>&#128221; Notes and Practice</h3>
+          <p>Making notes, solving exercises, revising important topics, and documenting project progress help me organize my learning and track what I understand.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <span class="section-num">07.0 &mdash; Future Learning Goals</span>
+      <h2>What I Want to Learn Next</h2>
+      <p>My goal is to continue improving my technical abilities and gradually gain confidence in developing complete applications. I want to strengthen my fundamentals before moving towards more advanced technologies and professional development practices.</p>
+      <ul class="checklist">
+        <li>Improve my programming and data structures knowledge</li>
+        <li>Build complete and responsive web applications</li>
+        <li>Understand backend development and API integration</li>
+        <li>Strengthen database and software engineering concepts</li>
+        <li>Explore artificial intelligence and machine learning</li>
+        <li>Learn software testing and quality assurance</li>
+        <li>Complete relevant technical courses and certifications</li>
+        <li>Develop practical projects for my portfolio</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <span class="section-num">08.0 &mdash; My Learning Philosophy</span>
+      <h2>Staying Curious and Consistent</h2>
+      <div class="highlight">
+        <p style="margin:0;">I believe that every expert was once a beginner. My approach is to stay curious, keep practicing, learn from mistakes, and never stop exploring new ideas. I want to become someone who does not just use technology, but understands it and uses it to create meaningful solutions.</p>
+      </div>
+      <div class="quote">&ldquo;The more I learn, the more I realize how much there is to discover.&rdquo;</div>
+    </section>
+
+    <footer class="footer">
+      <strong>LEARN &bull; PRACTICE &bull; CREATE &bull; GROW</strong>
+      <p>My Learning Journey | Computer Science Engineering Portfolio</p>
+    </footer>
+  </div>
+
+  <script>
+    const progressBar = document.getElementById("page-progress");
+    window.addEventListener("scroll", () => {
+      const top = window.scrollY || document.documentElement.scrollTop;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (max > 0 ? Math.min(100, (top / max) * 100) : 0) + "%";
+    }, { passive: true });
+  </script>
+</body>
+</html>

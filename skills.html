@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills &amp; Strengths — Sandesh Portfolio</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #edf2f8;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #26354a;
+      line-height: 1.8;
+    }
+    .gs-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      background: #ffffff;
+      border-bottom: 1px solid #e0e6ef;
+      padding: 0 28px;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .gs-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .gs-nav a {
+      text-decoration: none;
+      font-size: 14px;
+      color: #5f6b7a;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .gs-nav a:hover { color: #142b55; }
+    .gs-nav a.active {
+      color: #1f2937;
+      font-weight: 700;
+      border-bottom-color: #2563eb;
+    }
+    .progress-track {
+      position: sticky;
+      top: 58px;
+      z-index: 200;
+      width: 100%;
+      height: 5px;
+      background: #dbe5f3;
+    }
+    .progress-bar { width: 0%; height: 100%; background: #2563eb; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    .hero {
+      background: linear-gradient(135deg, rgba(16, 38, 77, 0.92), rgba(37, 99, 235, 0.86)),
+                  url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=2000&q=85") center/cover;
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 64px 45px;
+      box-shadow: 0 12px 30px rgba(16, 38, 77, 0.18);
+    }
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #bfd7ff;
+      margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 14px; font-size: clamp(34px, 5vw, 52px); line-height: 1.08; }
+    .hero p { margin: 0 0 22px; max-width: 760px; font-size: 17px; color: #e8f1ff; }
+    .hero-btn {
+      display: inline-block;
+      background: #ffffff;
+      color: #142b55;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 22px;
+      border-radius: 999px;
+    }
+    .section {
+      background: #ffffff;
+      border: 1px solid #dce5f0;
+      border-radius: 18px;
+      padding: 34px;
+      margin: 24px 0;
+      box-shadow: 0 5px 18px #1e375e0d;
+    }
+    .section-num {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #2563eb;
+      margin-bottom: 6px;
+    }
+    .section h2 { margin: 0 0 14px; font-size: clamp(24px, 3vw, 30px); color: #142b55; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 17px;
+      margin-top: 14px;
+    }
+    .card {
+      background: #f8faff;
+      border: 1px solid #dce7f5;
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 18px; color: #142b55; }
+    .card p { margin: 0; font-size: 15px; color: #465870; }
+    .card-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: #2563eb;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .stage-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 16px;
+      margin: 10px 0;
+      background: #f8faff;
+      border: 1px solid #dce7f5;
+      border-radius: 10px;
+      font-size: 15.5px;
+    }
+    .stage-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #e8f0ff;
+      color: #183b70;
+    }
+    .stage-badge.dev {
+      background: #e6f7ee;
+      color: #145338;
+    }
+    ul.checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px 24px;
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+    }
+    ul.checklist li {
+      position: relative;
+      padding-left: 26px;
+      font-size: 15.5px;
+    }
+    ul.checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #16a36a;
+      font-weight: 700;
+    }
+    .note {
+      background: #f0f6ff;
+      border-left: 5px solid #2563eb;
+      padding: 13px 18px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      color: #183b70;
+      margin-bottom: 14px;
+    }
+    .quote {
+      margin-top: 20px;
+      padding: 20px 24px;
+      text-align: center;
+      font-size: 19px;
+      font-style: italic;
+      color: #142b55;
+      background: #f8faff;
+      border: 1px solid #dce7f5;
+      border-radius: 12px;
+    }
+    .footer {
+      background: #142b55;
+      color: #ffffff;
+      padding: 34px;
+      text-align: center;
+      border-radius: 18px;
+      margin-top: 28px;
+    }
+    .footer p { margin: 6px 0 0; color: #dce7fa; font-size: 14px; }
+    @media (max-width: 720px) {
+      .gs-topbar { padding: 10px 16px; justify-content: center; }
+      .gs-nav { gap: 12px; justify-content: center; }
+      .progress-track { top: 0; }
+      .wrap { padding: 14px; }
+      .hero { padding: 40px 24px; }
+      .section { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="gs-topbar" aria-label="Site navigation">
+    <nav class="gs-nav">
+      <a href="index.html">About Me</a>
+      <a href="web-technology.html">Web Technology</a>
+      <a href="software-engineering.html">Software Engineering</a>
+      <a href="learning.html">Learning</a>
+      <a href="assignments.html">Assignments</a>
+      <a href="skills.html" class="active">Skills</a>
+      <a href="civicfix-lookalike.html">Project</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-bar" id="page-progress"></div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">My Abilities &bull; Technical Knowledge &bull; Creativity</div>
+      <h1>MY SKILLS &amp; STRENGTHS</h1>
+      <p>A combination of technical foundations, creative thinking, communication and continuous practice that guides my academic and project journey.</p>
+      <a class="hero-btn" href="#skills-content">Explore My Skills &darr;</a>
+    </header>
+
+    <section class="section" id="skills-content">
+      <span class="section-num">01.0 &mdash; Introduction</span>
+      <h2>My Skills and Abilities</h2>
+      <p>As a Computer Science Engineering student, I am steadily building both technical expertise and personal strengths such as teaching, teamwork, visual creativity and structured problem solving.</p>
+    </section>
+
+    <section class="section">
+      <span class="section-num">02.0 &mdash; Technical Skills</span>
+      <h2>My Technical Knowledge</h2>
+      <div class="cards">
+        <div class="card"><h3>HTML &amp; CSS</h3><p>Semantic page structure, responsive layouts, Flexbox, Grid and modern styling.</p><a class="card-link" href="assignments.html#eval-1">View Parking Demo &rarr;</a></div>
+        <div class="card"><h3>JavaScript</h3><p>DOM manipulation, form validation, events, logic and interactive web features.</p><a class="card-link" href="assignments.html#eval-2">View Eligibility Demo &rarr;</a></div>
+        <div class="card"><h3>React</h3><p>Component-based UI design, props, state and interactive frontend flows.</p><a class="card-link" href="assignments.html#eval-4">View Workshop Code &rarr;</a></div>
+        <div class="card"><h3>Node.js &amp; Express.js</h3><p>Server-side routing, REST APIs and request/response handling fundamentals.</p><a class="card-link" href="web-technology.html">Read Web Tech Notes &rarr;</a></div>
+        <div class="card"><h3>Database &amp; SQL</h3><p>Schema design, primary/foreign keys, relationships, normalization and data modeling.</p><a class="card-link" href="civicfix-lookalike.html">See CivicFix ERD &rarr;</a></div>
+        <div class="card"><h3>Software Engineering</h3><p>SDLC, requirements analysis, UML modeling, architecture and testing concepts.</p><a class="card-link" href="software-engineering.html">Open SE Page &rarr;</a></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <span class="section-num">03.0 &mdash; Skill Development</span>
+      <h2>My Current Learning Areas</h2>
+      <div class="note">These indicators are illustrative learning-stage labels, not formal proficiency scores or certified assessments.</div>
+      <div class="stage-row"><strong>HTML &amp; CSS</strong><span class="stage-badge dev">Developing</span></div>
+      <div class="stage-row"><strong>JavaScript</strong><span class="stage-badge">Learning</span></div>
+      <div class="stage-row"><strong>React</strong><span class="stage-badge">Learning</span></div>
+      <div class="stage-row"><strong>Node.js &amp; Express.js</strong><span class="stage-badge">Learning</span></div>
+      <div class="stage-row"><strong>Database &amp; SQL</strong><span class="stage-badge dev">Developing</span></div>
+    </section>
+
+    <section class="section">
+      <span class="section-num">04.0 &mdash; Creative Skills</span>
+      <h2>Creativity Beyond Technology</h2>
+      <div class="cards">
+        <div class="card"><h3>&#128248; Photography</h3><p>Framing subjects, balancing light and presenting visual stories clearly.</p></div>
+        <div class="card"><h3>&#127912; Visual Creativity</h3><p>Organizing colors, typography and layouts for clean digital presentation.</p></div>
+        <div class="card"><h3>&#128208; 3D Design (Onshape)</h3><p>Converting mechanical ideas into accurate digital 3D models and parts.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <span class="section-num">05.0 &mdash; Communication Skills</span>
+      <h2>Teaching, Communication &amp; Collaboration</h2>
+      <div class="cards">
+        <div class="card"><h3>&#128104;&#8205;&#127979; Tutoring</h3><p>Explaining concepts patiently and clearly to help others build understanding.</p></div>
+        <div class="card"><h3>&#128172; Communication</h3><p>Documenting project ideas, requirements and progress effectively.</p></div>
+        <div class="card"><h3>&#129309; Teamwork</h3><p>Collaborating on engineering projects, dividing tasks and supporting peers.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <span class="section-num">06.0 &mdash; Personal Strengths</span>
+      <h2>Qualities That Help Me Grow</h2>
+      <ul class="checklist">
+        <li>Curiosity and willingness to explore new topics</li>
+        <li>Consistent effort and self-learning mindset</li>
+        <li>Structured and logical problem solving</li>
+        <li>Adaptability to new tools and technologies</li>
+        <li>Clear documentation and organization</li>
+        <li>Openness to feedback and improvement</li>
+        <li>Patience when debugging or learning hard concepts</li>
+        <li>Creativity in visual and engineering design</li>
+        <li>Team spirit and respectful collaboration</li>
+        <li>Focus on practical, real-world outcomes</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <span class="section-num">07.0 &mdash; Skills in Action</span>
+      <h2>Applying My Skills Through Projects</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>&#127961;&#65039; CivicFix</h3>
+          <p>Public issue reporting and resolution tracking system applying UML modeling, architecture and 6-collection database design.</p>
+          <a class="card-link" href="civicfix-lookalike.html">View CivicFix Documentation &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>&#127822; Smart Fruit Peeling Machine</h3>
+          <p>Engineering project combining mechanical design, automation concepts, sensors, motors and control logic.</p>
+        </div>
+        <div class="card">
+          <h3>&#128161; Social Innovation Project</h3>
+          <p>Applying user research, empathy and practical problem solving to address community challenges.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <span class="section-num">08.0 &mdash; My Future Skill Goals</span>
+      <h2>Continuing to Level Up</h2>
+      <p>Moving forward, I plan to deepen my full-stack development experience, strengthen data structures and problem-solving speed, complete hands-on projects and explore emerging fields like AI and automation.</p>
+      <div class="quote">&ldquo;Skills grow when knowledge is combined with practice, patience, creativity, and the courage to try something new.&rdquo;</div>
+    </section>
+
+    <footer class="footer">
+      <strong>LEARN &bull; BUILD &bull; CREATE &bull; IMPROVE</strong>
+      <p>My Skills &amp; Strengths | Computer Science Engineering Portfolio</p>
+    </footer>
+  </div>
+
+  <script>
+    const progressBar = document.getElementById("page-progress");
+    window.addEventListener("scroll", () => {
+      const top = window.scrollY || document.documentElement.scrollTop;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (max > 0 ? Math.min(100, (top / max) * 100) : 0) + "%";
+    }, { passive: true });
+  </script>
+</body>
+</html>

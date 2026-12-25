@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Software Engineering — Sandesh Portfolio</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #edf2f8;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #26354a;
+      line-height: 1.8;
+    }
+    .gs-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      background: #ffffff;
+      border-bottom: 1px solid #e0e6ef;
+      padding: 0 28px;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .gs-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .gs-nav a {
+      text-decoration: none;
+      font-size: 14px;
+      color: #5f6b7a;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .gs-nav a:hover { color: #142b55; }
+    .gs-nav a.active {
+      color: #1f2937;
+      font-weight: 700;
+      border-bottom-color: #2563eb;
+    }
+    .progress-track {
+      position: sticky;
+      top: 58px;
+      z-index: 200;
+      width: 100%;
+      height: 5px;
+      background: #dbe5f3;
+    }
+    .progress-bar { width: 0%; height: 100%; background: #2563eb; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    .hero {
+      background: linear-gradient(135deg, rgba(16, 38, 77, 0.92), rgba(37, 99, 235, 0.86)),
+                  url("https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1800&q=85") center/cover;
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 64px 45px;
+      box-shadow: 0 12px 30px rgba(16, 38, 77, 0.18);
+    }
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #bfd7ff;
+      margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(34px, 5vw, 52px); line-height: 1.08; }
+    .hero h2 { margin: 0 0 14px; font-size: 20px; font-weight: 400; color: #dce9ff; }
+    .hero p { margin: 0; max-width: 780px; font-size: 16.5px; color: #e8f1ff; }
+    .hero-btn {
+      display: inline-block;
+      margin-top: 20px;
+      background: #ffffff;
+      color: #142b55;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 22px;
+      border-radius: 999px;
+    }
+    .section {
+      background: #ffffff;
+      border: 1px solid #dce5f0;
+      border-radius: 18px;
+      padding: 34px;
+      margin: 24px 0;
+      box-shadow: 0 5px 18px #1e375e0d;
+    }
+    .section h2 {
+      margin: 0 0 14px;
+      font-size: clamp(24px, 3vw, 30px);
+      color: #142b55;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e6eef9;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 17px;
+      margin-top: 14px;
+    }
+    .card {
+      background: #f8faff;
+      border: 1px solid #dce7f5;
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #2563eb;
+      background: #e8f0ff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 18px; color: #142b55; }
+    .card p { margin: 0; font-size: 15px; color: #465870; }
+    .outcome {
+      background: #f0f6ff;
+      border-left: 5px solid #2563eb;
+      padding: 16px 20px;
+      border-radius: 10px;
+      margin-top: 16px;
+    }
+    .outcome h3 { margin: 0 0 6px; font-size: 16px; color: #142b55; }
+    .outcome p { margin: 0; font-size: 15px; color: #183b70; }
+    .flow-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .flow-step {
+      background: #edf4ff;
+      border: 1px solid #c9ddf9;
+      color: #142b55;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 9px 14px;
+      border-radius: 8px;
+    }
+    .flow-arrow { color: #2563eb; font-weight: 700; }
+    .quote {
+      margin-top: 20px;
+      padding: 20px 24px;
+      text-align: center;
+      font-size: 19px;
+      font-style: italic;
+      color: #142b55;
+      background: #f8faff;
+      border: 1px solid #dce7f5;
+      border-radius: 12px;
+    }
+    .footer {
+      background: #142b55;
+      color: #ffffff;
+      padding: 32px;
+      text-align: center;
+      border-radius: 18px;
+      margin-top: 28px;
+      font-size: 14px;
+      letter-spacing: 0.8px;
+    }
+    @media (max-width: 720px) {
+      .gs-topbar { padding: 10px 16px; justify-content: center; }
+      .gs-nav { gap: 12px; justify-content: center; }
+      .progress-track { top: 0; }
+      .wrap { padding: 14px; }
+      .hero { padding: 40px 24px; }
+      .section { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="gs-topbar" aria-label="Site navigation">
+    <nav class="gs-nav">
+      <a href="index.html">About Me</a>
+      <a href="web-technology.html">Web Technology</a>
+      <a href="software-engineering.html" class="active">Software Engineering</a>
+      <a href="learning.html">Learning</a>
+      <a href="assignments.html">Assignments</a>
+      <a href="skills.html">Skills</a>
+      <a href="civicfix-lookalike.html">Project</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-bar" id="page-progress"></div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">My Academic Learning Journey</div>
+      <h1>SOFTWARE ENGINEERING</h1>
+      <h2>Designing, Developing and Maintaining Quality Software</h2>
+      <p>Structured engineering turns complex user problems into dependable, maintainable systems through clear requirements, thoughtful modeling, clean architecture and continuous testing.</p>
+      <a class="hero-btn" href="civicfix-lookalike.html">See Applied UML &amp; Design in CivicFix &rarr;</a>
+    </header>
+
+    <section class="section">
+      <h2>1.0 Introduction to Software Engineering</h2>
+      <p>Software Engineering applies systematic, disciplined principles to planning, building, testing and maintaining software applications. It helps teams deliver reliable products that solve real problems within schedule and quality goals.</p>
+    </section>
+
+    <section class="section">
+      <h2>2.0 Software Development Life Cycle (SDLC)</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="card-tag">2.1 | Planning</span>
+          <h3>Planning &amp; Feasibility Study</h3>
+          <p>Defines project goals, scope, timeline and technical/economic feasibility before development starts.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">2.2 | Requirements</span>
+          <h3>Requirement Analysis</h3>
+          <p>Gathers and validates functional and non-functional requirements from users and stakeholders.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">2.3 | Design</span>
+          <h3>System Design</h3>
+          <p>Translates requirements into software architecture, database schemas, UML models and UI layouts.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">2.4 | Implementation</span>
+          <h3>Coding &amp; Implementation</h3>
+          <p>Builds each module cleanly according to the design specifications and coding standards.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">2.5 | Testing</span>
+          <h3>Software Testing</h3>
+          <p>Verifies functionality, handles edge cases and removes defects before release.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">2.6 | Maintenance</span>
+          <h3>Deployment &amp; Maintenance</h3>
+          <p>Deploys the system to users, monitors reliability and applies updates or enhancements over time.</p>
+        </div>
+      </div>
+      <div class="outcome">
+        <h3>My Learning Outcome</h3>
+        <p>Understanding the SDLC helps me plan projects methodically instead of jumping straight into code, reducing errors and improving overall quality.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>3.0 Software Requirements Engineering</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Functional Requirements</h3>
+          <p>Specify exact actions and features the system must perform for its users, such as reporting issues and tracking statuses.</p>
+        </div>
+        <div class="card">
+          <h3>Non-Functional Requirements</h3>
+          <p>Define quality attributes including usability, performance, security, reliability, compatibility and scalability.</p>
+        </div>
+        <div class="card">
+          <h3>Important Requirement Activities</h3>
+          <p>Elicitation, analysis, specification, validation and change management keep project expectations aligned.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>4.0 System Modeling &amp; UML Diagrams</h2>
+      <p>Live rendered examples of these UML diagrams are applied directly to the <a href="civicfix-lookalike.html" style="color:#2563eb;font-weight:700;text-decoration:none;">CivicFix Project Documentation</a>.</p>
+      <div class="cards">
+        <div class="card">
+          <span class="card-tag">4.1 | UML</span>
+          <h3>Use Case Diagram</h3>
+          <p>Captures system actors and the core actions they can perform.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">4.2 | UML</span>
+          <h3>Class Diagram</h3>
+          <p>Models data entities, attributes and object relationships.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">4.3 | UML</span>
+          <h3>Activity Diagram</h3>
+          <p>Visualizes step-by-step workflows, decisions and validation loops.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">4.4 | UML</span>
+          <h3>Sequence Diagram</h3>
+          <p>Shows chronological message flow between users, application logic and databases.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">4.5 | UML</span>
+          <h3>Component Diagram</h3>
+          <p>Explains how major software modules connect and communicate.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">4.6 | UML</span>
+          <h3>Deployment Diagram</h3>
+          <p>Illustrates hosting infrastructure, browsers, storage and backups.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>5.0 Software Architecture &amp; Design</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Presentation Layer</h3>
+          <p>Handles user interfaces, forms, dashboards and responsive layouts.</p>
+        </div>
+        <div class="card">
+          <h3>Application / Business Logic Layer</h3>
+          <p>Processes requests, validates inputs and enforces system workflows and permissions.</p>
+        </div>
+        <div class="card">
+          <h3>Data Layer</h3>
+          <p>Manages persistent database storage, schemas, relationships and integrity rules.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>6.0 Software Implementation &amp; Coding</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Clean Coding Practices</h3>
+          <p>Meaningful naming, modular functions, consistent formatting and clear error handling improve readability.</p>
+        </div>
+        <div class="card">
+          <h3>Integration</h3>
+          <p>Connecting frontend components, backend APIs and database layers smoothly into a unified application.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>7.0 Software Testing &amp; Quality Assurance</h2>
+      <div class="cards">
+        <div class="card"><h3>Unit Testing</h3><p>Tests individual functions and components in isolation.</p></div>
+        <div class="card"><h3>Integration Testing</h3><p>Verifies that combined modules and APIs communicate accurately.</p></div>
+        <div class="card"><h3>System Testing</h3><p>Validates the complete end-to-end application against requirements.</p></div>
+        <div class="card"><h3>Acceptance Testing</h3><p>Confirms the software meets user expectations and real-world scenarios.</p></div>
+      </div>
+      <div class="outcome">
+        <h3>My Learning Outcome</h3>
+        <p>Systematic testing builds confidence that features behave reliably under both normal and invalid inputs.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>8.0 Software Project Management</h2>
+      <div class="cards">
+        <div class="card"><h3>Planning &amp; Scheduling</h3><p>Breaking work into manageable milestones and deadlines.</p></div>
+        <div class="card"><h3>Team Collaboration</h3><p>Clear role distribution, reviews and communication across teammates.</p></div>
+        <div class="card"><h3>Risk Management</h3><p>Identifying potential blockers early and planning backup options.</p></div>
+        <div class="card"><h3>Progress Monitoring</h3><p>Tracking completed tasks against requirements and adjusting plans promptly.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>9.0 Agile Methodology &amp; Development Practices</h2>
+      <div class="cards">
+        <div class="card"><span class="card-tag">01. Plan</span><p>Prioritize small, high-value features and define clear goals for each iteration.</p></div>
+        <div class="card"><span class="card-tag">02. Develop</span><p>Build, integrate and test working increments continuously.</p></div>
+        <div class="card"><span class="card-tag">03. Review &amp; Improve</span><p>Gather feedback, fix defects and refine the next sprint.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>10.0 Applying Software Engineering in Projects</h2>
+      <p><strong>From Idea to Software Product</strong> &mdash; demonstrated directly in <a href="civicfix-lookalike.html" style="color:#2563eb;font-weight:700;text-decoration:none;">CivicFix</a>:</p>
+      <div class="flow-strip">
+        <span class="flow-step">Problem Identification</span><span class="flow-arrow">&rarr;</span>
+        <span class="flow-step">Requirement Analysis</span><span class="flow-arrow">&rarr;</span>
+        <span class="flow-step">System Design</span><span class="flow-arrow">&rarr;</span>
+        <span class="flow-step">Implementation</span><span class="flow-arrow">&rarr;</span>
+        <span class="flow-step">Testing</span><span class="flow-arrow">&rarr;</span>
+        <span class="flow-step">Deployment</span><span class="flow-arrow">&rarr;</span>
+        <span class="flow-step">Maintenance</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>11.0 My Learning Goals &amp; Future Aspirations</h2>
+      <p>I aim to deepen my practical experience in requirements engineering, automated testing, system architecture and collaborative agile delivery while building reliable, user-centered software products.</p>
+      <div class="quote">&ldquo;Good software is not just written. It is planned, designed, developed, tested and continuously improved.&rdquo;</div>
+    </section>
+
+    <footer class="footer">
+      SOFTWARE ENGINEERING | PLAN &bull; DESIGN &bull; DEVELOP &bull; TEST &bull; IMPROVE
+    </footer>
+  </div>
+
+  <script>
+    const progressBar = document.getElementById("page-progress");
+    window.addEventListener("scroll", () => {
+      const top = window.scrollY || document.documentElement.scrollTop;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (max > 0 ? Math.min(100, (top / max) * 100) : 0) + "%";
+    }, { passive: true });
+  </script>
+</body>
+</html>

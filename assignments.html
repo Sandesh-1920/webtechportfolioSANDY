@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignments &amp; Code — Sandesh Portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #edf2f8;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #26354a;
+      line-height: 1.75;
+    }
+
+    /* Fixed Google Sites-style top header bar */
+    .gs-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      background: #ffffff;
+      border-bottom: 1px solid #e0e6ef;
+      padding: 0 28px;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .gs-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .gs-nav a {
+      text-decoration: none;
+      font-size: 14px;
+      color: #5f6b7a;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .gs-nav a:hover {
+      color: #142b55;
+    }
+
+    .gs-nav a.active {
+      color: #1f2937;
+      font-weight: 700;
+      border-bottom-color: #2563eb;
+    }
+
+    .progress-track {
+      position: sticky;
+      top: 58px;
+      z-index: 200;
+      width: 100%;
+      height: 5px;
+      background: #dbe5f3;
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      background: #2563eb;
+      transition: width 0.1s linear;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #10264d, #1e4380 65%, #2563eb);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 58px 45px;
+      box-shadow: 0 12px 30px rgba(16, 38, 77, 0.18);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 300px;
+      height: 300px;
+      right: -70px;
+      top: -100px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .hero::after {
+      width: 460px;
+      height: 460px;
+      right: -150px;
+      top: -180px;
+    }
+
+    .hero > * {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #bfd7ff;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(34px, 5vw, 52px);
+      line-height: 1.1;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 18px;
+      color: #e8f1ff;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #ffffff;
+    }
+
+    /* Quick jump */
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0 8px;
+      padding: 14px 18px;
+      background: #ffffff;
+      border: 1px solid #dce5f0;
+      border-radius: 14px;
+      box-shadow: 0 5px 18px #1e375e0d;
+    }
+
+    .jump-bar a {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #183b70;
+      background: #edf4ff;
+      padding: 7px 14px;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .jump-bar a:hover {
+      background: #142b55;
+      color: #ffffff;
+    }
+
+    /* Assignment Sections */
+    .section {
+      background: #ffffff;
+      border: 1px solid #dce5f0;
+      border-radius: 18px;
+      padding: 34px;
+      margin: 24px 0;
+      box-shadow: 0 5px 18px #1e375e0d;
+      scroll-margin-top: 84px;
+    }
+
+    .eval-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #2563eb;
+      background: #e8f0ff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .section h2 {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 3vw, 30px);
+      color: #142b55;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e6eef9;
+    }
+
+    .section h3 {
+      margin: 22px 0 10px;
+      font-size: 18px;
+      color: #183b70;
+    }
+
+    .section p {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 14px 0 10px;
+    }
+
+    .card {
+      background: #f8faff;
+      border: 1px solid #dce7f5;
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .card h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #183b70;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 15px;
+      color: #465870;
+    }
+
+    ul.checklist {
+      margin: 8px 0 16px 22px;
+      padding: 0;
+      font-size: 15.5px;
+    }
+
+    ul.checklist li {
+      margin-bottom: 5px;
+    }
+
+    /* Code panel */
+    .code-wrap {
+      margin: 16px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #1e3252;
+      background: #0f1e36;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: #172b4d;
+      color: #cfe0fa;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+    }
+
+    .copy-btn {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .code-wrap pre {
+      margin: 0;
+      padding: 18px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #eaf2ff;
+      white-space: pre;
+    }
+
+    /* Interactive Demo Panel */
+    .demo-box {
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: 14px;
+      background: #f0f6ff;
+      border: 1px solid #cfe0fa;
+    }
+
+    .demo-box h4 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: #142b55;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #142b55;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: #142b55;
+      border: 1px solid #b9cceb;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .parking-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(110px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .slot-btn {
+      padding: 14px 10px;
+      border-radius: 10px;
+      border: 2px solid #93c5fd;
+      background: #e0f2fe;
+      color: #0c4a6e;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .slot-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .slot-btn.occupied {
+      background: #142b55;
+      border-color: #142b55;
+      color: #ffffff;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-grid label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #183b70;
+      margin-bottom: 5px;
+    }
+
+    .form-grid input,
+    .inline-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #b9cceb;
+      font-size: 14px;
+      background: #ffffff;
+    }
+
+    .inline-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .inline-row .inline-input {
+      flex: 1 1 220px;
+    }
+
+    .demo-result {
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background: #ffffff;
+      border-left: 4px solid #2563eb;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #142b55;
+    }
+
+    .demo-result.ok {
+      border-left-color: #16a36a;
+      background: #effaf5;
+      color: #145338;
+    }
+
+    .demo-result.warn {
+      border-left-color: #dc2626;
+      background: #fef2f2;
+      color: #991b1b;
+    }
+
+    .participant-list {
+      margin: 10px 0 0 20px;
+      font-size: 14.5px;
+      color: #142b55;
+    }
+
+    /* Footer */
+    .footer {
+      background: #142b55;
+      color: #ffffff;
+      padding: 35px;
+      text-align: center;
+      border-radius: 18px;
+      margin-top: 30px;
+    }
+
+    .footer h2 {
+      margin: 0 0 8px;
+      font-size: 26px;
+    }
+
+    .footer p {
+      margin: 0;
+      color: #dce7fa;
+      font-size: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .gs-topbar {
+        padding: 10px 16px;
+        justify-content: center;
+      }
+      .gs-nav {
+        gap: 12px;
+        justify-content: center;
+      }
+      .progress-track {
+        top: 0;
+      }
+      .wrap {
+        padding: 14px;
+      }
+      .hero {
+        padding: 38px 24px;
+      }
+      .section {
+        padding: 22px 18px;
+      }
+      .parking-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="gs-topbar" aria-label="Site navigation">
+    <nav class="gs-nav">
+      <a href="index.html">About Me</a>
+      <a href="web-technology.html">Web Technology</a>
+      <a href="software-engineering.html">Software Engineering</a>
+      <a href="learning.html">Learning</a>
+      <a href="assignments.html" class="active">Assignments</a>
+      <a href="skills.html">Skills</a>
+      <a href="civicfix-lookalike.html">Project</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-bar" id="page-progress"></div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">PRACTICAL WORK &middot; EVALUATIONS 01&ndash;04</div>
+      <h1>Assignments &amp; Code</h1>
+      <p>Scenario-based programming assignments complete with full working source code, copy buttons and live interactive demonstrations.</p>
+      <div class="tags">
+        <span class="tag">HTML &amp; CSS</span>
+        <span class="tag">JAVASCRIPT</span>
+        <span class="tag">TYPESCRIPT</span>
+        <span class="tag">REACT</span>
+      </div>
+    </header>
+
+    <nav class="jump-bar" aria-label="Jump to assignment">
+      <a href="#eval-1">01. Car Parking System</a>
+      <a href="#eval-2">02. Attendance &amp; Marks Eligibility</a>
+      <a href="#eval-3">03. Library Fine Calculator</a>
+      <a href="#eval-4">04. Workshop Registration</a>
+    </nav>
+
+    <!-- EVALUATION 01 -->
+    <section class="section" id="eval-1">
+      <span class="eval-badge">Evaluation 01 &middot; HTML &amp; CSS</span>
+      <h2>Car Parking System</h2>
+      <p>A parking area contains 8 parking slots. The system displays the available parking spaces and allows users to park or remove cars by selecting individual slots.</p>
+
+      <div class="cards">
+        <div class="card">
+          <h4>Scenario</h4>
+          <p>A parking facility needs a simple interface to display eight parking spaces and their availability.</p>
+        </div>
+        <div class="card">
+          <h4>Technologies</h4>
+          <p>HTML, CSS and minimal DOM JavaScript for slot toggling.</p>
+        </div>
+      </div>
+
+      <h3>Expected Functionality</h3>
+      <ul class="checklist">
+        <li>Display eight parking slots.</li>
+        <li>Show whether a slot is occupied or empty.</li>
+        <li>Allow users to park and remove cars.</li>
+        <li>Update the occupied and available slot count.</li>
+      </ul>
+
+      <h3>Source Code</h3>
+      <div class="code-wrap">
+        <div class="code-header">
+          <span>car-parking-system.html (HTML + CSS + JS)</span>
+          <button class="copy-btn" type="button" onclick="copyCode('code-1', this)">Copy Code</button>
+        </div>
+        <pre><code id="code-1">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;title&gt;Car Parking System&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: Arial, sans-serif; padding: 24px; background: #edf2f8; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 140px);
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .slot {
+      padding: 18px 10px;
+      border: 2px solid #2563eb;
+      border-radius: 8px;
+      background: #e0f2fe;
+      color: #0c4a6e;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .slot.occupied {
+      background: #142b55;
+      border-color: #142b55;
+      color: #ffffff;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h2&gt;Car Parking System (8 Slots)&lt;/h2&gt;
+  &lt;p id="status"&gt;Occupied: 0 / 8 | Available: 8&lt;/p&gt;
+  &lt;div class="grid" id="parking"&gt;&lt;/div&gt;
+
+  &lt;script&gt;
+    const totalSlots = 8;
+    const slots = Array(totalSlots).fill(false);
+    const grid = document.getElementById("parking");
+    const statusText = document.getElementById("status");
+
+    function renderParking() {
+      grid.innerHTML = "";
+      let occupiedCount = 0;
+
+      slots.forEach((isOccupied, index) =&gt; {
+        if (isOccupied) occupiedCount++;
+        const btn = document.createElement("button");
+        btn.className = "slot" + (isOccupied ? " occupied" : "");
+        btn.textContent = `Slot ${index + 1} - ${isOccupied ? "Occupied" : "Empty"}`;
+        btn.addEventListener("click", () =&gt; {
+          slots[index] = !slots[index];
+          renderParking();
+        });
+        grid.appendChild(btn);
+      });
+
+      statusText.textContent =
+        `Occupied: ${occupiedCount} / ${totalSlots} | Available: ${totalSlots - occupiedCount}`;
+    }
+
+    renderParking();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+
+      <div class="demo-box">
+        <h4>Interactive Demo &mdash; Click any slot to park / remove</h4>
+        <div class="parking-grid" id="demo-parking-grid"></div>
+        <div class="demo-result" id="demo-parking-status">Occupied: 0 / 8 | Available: 8</div>
+      </div>
+    </section>
+
+    <!-- EVALUATION 02 -->
+    <section class="section" id="eval-2">
+      <span class="eval-badge">Evaluation 02 &middot; JavaScript</span>
+      <h2>Attendance and Marks Eligibility</h2>
+      <p>This program checks whether a student satisfies the required attendance percentage and minimum marks in three subjects.</p>
+
+      <div class="cards">
+        <div class="card">
+          <h4>Scenario</h4>
+          <p>A student must have at least 75% attendance and a minimum of 40 marks in each of three subjects.</p>
+        </div>
+        <div class="card">
+          <h4>Technology</h4>
+          <p>JavaScript (input validation, array checks and conditional logic).</p>
+        </div>
+      </div>
+
+      <h3>Expected Functionality</h3>
+      <ul class="checklist">
+        <li>Accept attendance percentage.</li>
+        <li>Accept marks for three subjects.</li>
+        <li>Validate the entered values (0 to 100).</li>
+        <li>Check all eligibility conditions.</li>
+        <li>Display whether the student is eligible.</li>
+      </ul>
+
+      <h3>Source Code</h3>
+      <div class="code-wrap">
+        <div class="code-header">
+          <span>eligibility-checker.js (JavaScript)</span>
+          <button class="copy-btn" type="button" onclick="copyCode('code-2', this)">Copy Code</button>
+        </div>
+        <pre><code id="code-2">function checkEligibility(attendance, mark1, mark2, mark3) {
+  const values = [attendance, mark1, mark2, mark3];
+
+  // Validate all inputs are numbers between 0 and 100
+  const allValid = values.every(
+    (v) =&gt; typeof v === "number" &amp;&amp; !Number.isNaN(v) &amp;&amp; v &gt;= 0 &amp;&amp; v &lt;= 100
+  );
+  if (!allValid) {
+    return "Invalid input: enter values between 0 and 100.";
+  }
+
+  const hasAttendance = attendance &gt;= 75;
+  const passedSubjects = [mark1, mark2, mark3].every((m) =&gt; m &gt;= 40);
+
+  if (hasAttendance &amp;&amp; passedSubjects) {
+    return "Eligible for examination.";
+  }
+
+  const reasons = [];
+  if (!hasAttendance) reasons.push("attendance below 75%");
+  if (!passedSubjects) reasons.push("marks below 40 in one or more subjects");
+
+  return `Not eligible: ${reasons.join(" and ")}.`;
+}
+
+// Example usage
+console.log(checkEligibility(82, 65, 58, 70)); // Eligible for examination.
+console.log(checkEligibility(70, 50, 35, 60)); // Not eligible: ...</code></pre>
+      </div>
+
+      <div class="demo-box">
+        <h4>Interactive Demo &mdash; Check Eligibility</h4>
+        <div class="form-grid">
+          <div>
+            <label for="elig-att">Attendance (%)</label>
+            <input type="number" id="elig-att" min="0" max="100" placeholder="e.g. 82" />
+          </div>
+          <div>
+            <label for="elig-m1">Subject 1 Marks</label>
+            <input type="number" id="elig-m1" min="0" max="100" placeholder="e.g. 65" />
+          </div>
+          <div>
+            <label for="elig-m2">Subject 2 Marks</label>
+            <input type="number" id="elig-m2" min="0" max="100" placeholder="e.g. 58" />
+          </div>
+          <div>
+            <label for="elig-m3">Subject 3 Marks</label>
+            <input type="number" id="elig-m3" min="0" max="100" placeholder="e.g. 70" />
+          </div>
+        </div>
+        <button class="btn-primary" type="button" onclick="runEligibilityDemo()">Check Eligibility</button>
+        <div class="demo-result" id="elig-result">Enter attendance and marks above, then click Check Eligibility.</div>
+      </div>
+    </section>
+
+    <!-- EVALUATION 03 -->
+    <section class="section" id="eval-3">
+      <span class="eval-badge">Evaluation 03 &middot; TypeScript</span>
+      <h2>Library Fine Calculator</h2>
+      <p>This program calculates the fine charged when a library book is returned after the permitted borrowing period.</p>
+
+      <div class="cards">
+        <div class="card">
+          <h4>Scenario</h4>
+          <p>Books can be kept for 14 days. A fine of &#8377;2 is charged for every additional day.</p>
+        </div>
+        <div class="card">
+          <h4>Technology</h4>
+          <p>TypeScript (typed parameters, interfaces and return types).</p>
+        </div>
+      </div>
+
+      <h3>Expected Functionality</h3>
+      <ul class="checklist">
+        <li>Accept the number of days the book was kept.</li>
+        <li>Check whether the book was returned within 14 days.</li>
+        <li>Calculate additional days if the book is late.</li>
+        <li>Calculate the fine at &#8377;2 per extra day.</li>
+        <li>Display the final fine amount.</li>
+      </ul>
+
+      <h3>Source Code</h3>
+      <div class="code-wrap">
+        <div class="code-header">
+          <span>library-fine.ts (TypeScript)</span>
+          <button class="copy-btn" type="button" onclick="copyCode('code-3', this)">Copy Code</button>
+        </div>
+        <pre><code id="code-3">interface FineResult {
+  daysKept: number;
+  extraDays: number;
+  fineAmount: number;
+  message: string;
+}
+
+const ALLOWED_DAYS: number = 14;
+const FINE_PER_DAY: number = 2;
+
+function calculateLibraryFine(daysKept: number): FineResult {
+  if (!Number.isInteger(daysKept) || daysKept &lt; 0) {
+    throw new Error("Days kept must be a non-negative whole number.");
+  }
+
+  const extraDays: number = Math.max(0, daysKept - ALLOWED_DAYS);
+  const fineAmount: number = extraDays * FINE_PER_DAY;
+  const message: string =
+    extraDays === 0
+      ? "Returned on time. No fine charged."
+      : `Late by ${extraDays} day(s). Total fine: Rs. ${fineAmount}`;
+
+  return { daysKept, extraDays, fineAmount, message };
+}
+
+// Example usage
+console.log(calculateLibraryFine(12).message); // Returned on time. No fine charged.
+console.log(calculateLibraryFine(20).message); // Late by 6 day(s). Total fine: Rs. 12</code></pre>
+      </div>
+
+      <div class="demo-box">
+        <h4>Interactive Demo &mdash; Calculate Library Fine</h4>
+        <div class="inline-row">
+          <input class="inline-input" type="number" id="lib-days" min="0" step="1" placeholder="Enter number of days book was kept (e.g. 20)" />
+          <button class="btn-primary" type="button" onclick="runLibraryDemo()">Calculate Fine</button>
+        </div>
+        <div class="demo-result" id="lib-result">Allowed borrowing period: 14 days (&#8377;2 per additional day).</div>
+      </div>
+    </section>
+
+    <!-- EVALUATION 04 -->
+    <section class="section" id="eval-4">
+      <span class="eval-badge">Evaluation 04 &middot; React</span>
+      <h2>Workshop Registration</h2>
+      <p>This demonstration represents a workshop registration system in which students can register for an event while seats are available.</p>
+
+      <div class="cards">
+        <div class="card">
+          <h4>Scenario</h4>
+          <p>A workshop has a maximum capacity of five participants. Once all seats are filled, further registrations are not accepted.</p>
+        </div>
+        <div class="card">
+          <h4>Technology</h4>
+          <p>React concepts (<code>useState</code>, controlled inputs, conditional rendering) and JavaScript.</p>
+        </div>
+      </div>
+
+      <h3>Expected Functionality</h3>
+      <ul class="checklist">
+        <li>Accept participant names.</li>
+        <li>Allow registration while seats are available.</li>
+        <li>Display registered participants.</li>
+        <li>Track the number of occupied seats.</li>
+        <li>Prevent registration after five participants.</li>
+      </ul>
+
+      <h3>Source Code</h3>
+      <div class="code-wrap">
+        <div class="code-header">
+          <span>WorkshopRegistration.jsx (React)</span>
+          <button class="copy-btn" type="button" onclick="copyCode('code-4', this)">Copy Code</button>
+        </div>
+        <pre><code id="code-4">import React, { useState } from "react";
+
+const MAX_SEATS = 5;
+
+export default function WorkshopRegistration() {
+  const [name, setName] = useState("");
+  const [participants, setParticipants] = useState([]);
+  const [message, setMessage] = useState("");
+
+  const isFull = participants.length &gt;= MAX_SEATS;
+
+  function handleRegister(event) {
+    event.preventDefault();
+    const trimmed = name.trim();
+
+    if (isFull) {
+      setMessage("Workshop is full! Maximum 5 participants reached.");
+      return;
+    }
+    if (!trimmed) {
+      setMessage("Please enter a participant name.");
+      return;
+    }
+
+    setParticipants([...participants, trimmed]);
+    setName("");
+    setMessage(`${trimmed} registered successfully.`);
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Workshop Registration&lt;/h2&gt;
+      &lt;p&gt;Registered: {participants.length} / {MAX_SEATS}&lt;/p&gt;
+
+      &lt;form onSubmit={handleRegister}&gt;
+        &lt;input
+          type="text"
+          value={name}
+          onChange={(e) =&gt; setName(e.target.value)}
+          placeholder="Participant name"
+          disabled={isFull}
+        /&gt;
+        &lt;button type="submit" disabled={isFull}&gt;
+          {isFull ? "Seats Full" : "Register"}
+        &lt;/button&gt;
+      &lt;/form&gt;
+
+      {message &amp;&amp; &lt;p&gt;{message}&lt;/p&gt;}
+
+      &lt;ul&gt;
+        {participants.map((person, index) =&gt; (
+          &lt;li key={index}&gt;{person}&lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+      </div>
+
+      <div class="demo-box">
+        <h4>Interactive Demo &mdash; Workshop Registration (Max 5 Seats)</h4>
+        <div class="inline-row">
+          <input class="inline-input" type="text" id="ws-name" placeholder="Enter participant name" />
+          <button class="btn-primary" type="button" id="ws-btn" onclick="runWorkshopDemo()">Register</button>
+          <button class="btn-secondary" type="button" onclick="resetWorkshopDemo()">Reset</button>
+        </div>
+        <div class="demo-result" id="ws-result">Registered: 0 / 5</div>
+        <ul class="participant-list" id="ws-list"></ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <h2>Assignments &amp; Practical Work</h2>
+      <p>HTML &amp; CSS &bull; JavaScript &bull; TypeScript &bull; React</p>
+    </footer>
+  </div>
+
+  <script>
+    // Progress bar
+    const progressBar = document.getElementById("page-progress");
+    window.addEventListener("scroll", () => {
+      const top = window.scrollY || document.documentElement.scrollTop;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (max > 0 ? Math.min(100, (top / max) * 100) : 0) + "%";
+    }, { passive: true });
+
+    // Copy code helper
+    function copyCode(id, btn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const text = el.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = "Copy Code"; }, 1400);
+        });
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy Code"; }, 1400);
+      }
+    }
+
+    // Demo 1: Car Parking
+    const parkingSlots = Array(8).fill(false);
+    function renderParkingDemo() {
+      const grid = document.getElementById("demo-parking-grid");
+      const status = document.getElementById("demo-parking-status");
+      grid.innerHTML = "";
+      let occupied = 0;
+      parkingSlots.forEach((isOcc, idx) => {
+        if (isOcc) occupied++;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "slot-btn" + (isOcc ? " occupied" : "");
+        btn.textContent = `Slot ${idx + 1} · ${isOcc ? "Occupied" : "Empty"}`;
+        btn.addEventListener("click", () => {
+          parkingSlots[idx] = !parkingSlots[idx];
+          renderParkingDemo();
+        });
+        grid.appendChild(btn);
+      });
+      status.textContent = `Occupied: ${occupied} / 8 | Available: ${8 - occupied}`;
+      status.className = "demo-result" + (occupied === 8 ? " warn" : " ok");
+    }
+    renderParkingDemo();
+
+    // Demo 2: Eligibility
+    function runEligibilityDemo() {
+      const att = document.getElementById("elig-att").value;
+      const m1 = document.getElementById("elig-m1").value;
+      const m2 = document.getElementById("elig-m2").value;
+      const m3 = document.getElementById("elig-m3").value;
+      const out = document.getElementById("elig-result");
+
+      if ([att, m1, m2, m3].some((v) => v === "")) {
+        out.textContent = "Please fill in attendance and all three subject marks.";
+        out.className = "demo-result warn";
+        return;
+      }
+
+      const nums = [Number(att), Number(m1), Number(m2), Number(m3)];
+      if (nums.some((n) => Number.isNaN(n) || n < 0 || n > 100)) {
+        out.textContent = "Invalid input: all values must be between 0 and 100.";
+        out.className = "demo-result warn";
+        return;
+      }
+
+      const [attendance, s1, s2, s3] = nums;
+      const okAtt = attendance >= 75;
+      const okMarks = [s1, s2, s3].every((m) => m >= 40);
+      if (okAtt && okMarks) {
+        out.textContent = `Eligible for examination (Attendance: ${attendance}%, Marks: ${s1}, ${s2}, ${s3}).`;
+        out.className = "demo-result ok";
+      } else {
+        const reasons = [];
+        if (!okAtt) reasons.push("attendance is below 75%");
+        if (!okMarks) reasons.push("one or more subjects are below 40 marks");
+        out.textContent = `Not eligible: ${reasons.join(" and ")}.`;
+        out.className = "demo-result warn";
+      }
+    }
+
+    // Demo 3: Library Fine
+    function runLibraryDemo() {
+      const raw = document.getElementById("lib-days").value;
+      const out = document.getElementById("lib-result");
+      if (raw === "") {
+        out.textContent = "Please enter the number of days the book was kept.";
+        out.className = "demo-result warn";
+        return;
+      }
+      const days = Number(raw);
+      if (!Number.isInteger(days) || days < 0) {
+        out.textContent = "Please enter a valid non-negative whole number of days.";
+        out.className = "demo-result warn";
+        return;
+      }
+      const extra = Math.max(0, days - 14);
+      const fine = extra * 2;
+      if (extra === 0) {
+        out.textContent = `Returned in ${days} day(s). No fine charged!`;
+        out.className = "demo-result ok";
+      } else {
+        out.textContent = `Late by ${extra} extra day(s). Final fine: ₹${fine}.`;
+        out.className = "demo-result warn";
+      }
+    }
+
+    // Demo 4: Workshop Registration
+    const participants = [];
+    const MAX_SEATS = 5;
+    function renderWorkshop(msg, cls) {
+      const out = document.getElementById("ws-result");
+      const list = document.getElementById("ws-list");
+      const btn = document.getElementById("ws-btn");
+      const input = document.getElementById("ws-name");
+      const full = participants.length >= MAX_SEATS;
+      btn.disabled = full;
+      input.disabled = full;
+      btn.textContent = full ? "Seats Full" : "Register";
+      out.textContent = msg || `Registered: ${participants.length} / ${MAX_SEATS}`;
+      out.className = "demo-result" + (cls ? " " + cls : "");
+      list.innerHTML = "";
+      participants.forEach((p) => {
+        const li = document.createElement("li");
+        li.textContent = p;
+        list.appendChild(li);
+      });
+    }
+    function runWorkshopDemo() {
+      const input = document.getElementById("ws-name");
+      const name = input.value.trim();
+      if (participants.length >= MAX_SEATS) {
+        renderWorkshop("Workshop is full! Maximum 5 participants reached.", "warn");
+        return;
+      }
+      if (!name) {
+        renderWorkshop("Please enter a participant name.", "warn");
+        return;
+      }
+      participants.push(name);
+      input.value = "";
+      const full = participants.length >= MAX_SEATS;
+      renderWorkshop(
+        `${name} registered! (${participants.length} / ${MAX_SEATS}${full ? " — Full" : ""})`,
+        full ? "warn" : "ok"
+      );
+    }
+    function resetWorkshopDemo() {
+      participants.length = 0;
+      document.getElementById("ws-name").value = "";
+      renderWorkshop("Registered: 0 / 5", "");
+    }
+  </script>
+</body>
+</html>
